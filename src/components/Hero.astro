@@ -29,7 +29,7 @@ import { withBase } from '@/utils/url';
         src={avatar}
         alt="Ilustración de Camila Riascos: cabello negro largo, gafas, auriculares negros con detalles dorados, trabajando en su portátil"
         widths={[400, 640, 900, 1199]}
-        sizes="(min-width: 1024px) 540px, (min-width: 600px) 50vw, 74vw"
+        sizes="(min-width: 1024px) 540px, (min-width: 600px) 46vw, 60vw"
         loading="eager"
         fetchpriority="high"
       />
@@ -38,20 +38,11 @@ import { withBase } from '@/utils/url';
 </section>
 
 <style>
-  /* ------------------------------------------------------------------------
-     Móvil y tableta (< 1024 px): el texto ocupa la parte izquierda y la
-     ilustración se apoya en la esquina inferior derecha, por detrás del texto.
-     La tarjeta de especialidades se superpone a la base del Hero.
-     ------------------------------------------------------------------------ */
   .hero {
-    --hero-overlap: var(--space-16); /* espacio que cubre la tarjeta de especialidades */
+    --hero-overlap: var(--space-16); /* parte que cubre la tarjeta de especialidades */
     position: relative;
-    padding-block: var(--space-10) calc(var(--hero-overlap) + var(--space-16));
+    padding-block: var(--space-10) var(--hero-overlap);
     overflow: hidden;
-  }
-
-  .hero-grid {
-    position: relative;
   }
 
   .hero-copy {
@@ -72,17 +63,13 @@ import { withBase } from '@/utils/url';
   }
 
   .hero-lead {
-    max-width: 60%;
     margin-top: var(--space-5);
-    font-size: 0.9375rem;
     color: var(--text-on-dark-muted);
   }
 
   .hero-actions {
     display: flex;
-    flex-direction: column;
     gap: var(--space-3);
-    width: min(58%, 260px);
     margin-top: var(--space-6);
   }
 
@@ -96,14 +83,9 @@ import { withBase } from '@/utils/url';
     background: var(--color-primary);
   }
 
-  /* --- Ilustración ------------------------------------------------------- */
   .hero-art {
-    position: absolute;
+    position: relative;
     z-index: 1;
-    right: calc(var(--gutter) * -1 - 6%);
-    bottom: calc((var(--hero-overlap) + var(--space-16)) * -1);
-    width: 74%;
-    max-width: 420px;
     pointer-events: none;
   }
 
@@ -120,9 +102,9 @@ import { withBase } from '@/utils/url';
   .hero-art-shape {
     position: absolute;
     z-index: 0;
-    left: -38%;
-    bottom: -18%;
-    width: 78%;
+    left: -34%;
+    bottom: -14%;
+    width: 74%;
     aspect-ratio: 1;
     border-radius: 50%;
     background: var(--color-accent);
@@ -132,8 +114,8 @@ import { withBase } from '@/utils/url';
   .hero-art-spark {
     position: absolute;
     z-index: 2;
-    top: -6%;
-    right: 12%;
+    top: -4%;
+    right: 10%;
     width: 40px;
     height: 40px;
   }
@@ -152,6 +134,102 @@ import { withBase } from '@/utils/url';
   .hero-art-spark i:nth-child(1) { transform: translateX(-50%) rotate(-50deg) translateY(-12px); }
   .hero-art-spark i:nth-child(2) { transform: translateX(-50%) rotate(0deg) translateY(-16px); }
   .hero-art-spark i:nth-child(3) { transform: translateX(-50%) rotate(50deg) translateY(-12px); }
+
+  /* ------------------------------------------------------------------------
+     Móvil y tableta (< 1024 px): título a todo el ancho y, debajo, dos
+     columnas — descripción y botones a la izquierda, ilustración AL LADO
+     a la derecha. La base de la ilustración queda bajo la tarjeta de
+     especialidades, como en la referencia.
+     ------------------------------------------------------------------------ */
+  @media (max-width: 1023px) {
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 56% 1fr;
+      grid-template-rows: auto auto auto auto 1fr;
+      grid-template-areas:
+        'eyebrow eyebrow'
+        'title   title'
+        'lead    art'
+        'actions art'
+        '.       art';
+    }
+
+    /* Los hijos del bloque de texto participan directamente en la cuadrícula */
+    .hero-copy {
+      display: contents;
+    }
+
+    .hero-eyebrow { grid-area: eyebrow; }
+    .hero-title { grid-area: title; }
+    .hero-lead { grid-area: lead; }
+    .hero-actions { grid-area: actions; }
+
+    .hero-eyebrow,
+    .hero-title,
+    .hero-lead,
+    .hero-actions {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-lead {
+      font-size: 0.9375rem;
+      max-width: none;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+      align-self: start;
+    }
+
+    .hero-actions .btn {
+      padding-inline: var(--space-4);
+    }
+
+    .hero-art {
+      grid-area: art;
+      align-self: start;
+      justify-self: end;
+      /* más ancha que su columna: se extiende un poco hacia la izquierda (por
+         detrás del texto) y sangra por el borde derecho, como en la referencia */
+      width: 66vw;
+      max-width: 420px;
+      margin-top: calc(var(--space-6) * -1);
+      margin-right: calc(var(--gutter) * -1 - 12vw);
+      margin-bottom: calc(var(--hero-overlap) * -1);
+    }
+
+    /* El semicírculo baja para quedar junto a los botones y no tras el texto */
+    .hero-art-shape {
+      left: -24%;
+      bottom: -30%;
+      width: 66%;
+    }
+  }
+
+  @media (min-width: 600px) and (max-width: 1023px) {
+    .hero-grid {
+      grid-template-columns: 54% 1fr;
+    }
+
+    .hero-lead {
+      font-size: var(--fs-md);
+    }
+
+    .hero-actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+    }
+
+    .hero-actions .btn {
+      padding-inline: 1.5rem;
+    }
+
+    .hero-art {
+      width: 50vw;
+      margin-right: calc(var(--gutter) * -1);
+    }
+  }
 
   /* Entrada suave del Hero (sin depender de JS) */
   @media (prefers-reduced-motion: no-preference) {
@@ -177,25 +255,6 @@ import { withBase } from '@/utils/url';
     to { opacity: 1; transform: none; }
   }
 
-  @media (min-width: 600px) {
-    .hero-lead {
-      max-width: 52%;
-      font-size: var(--fs-md);
-    }
-
-    .hero-actions {
-      flex-direction: row;
-      flex-wrap: wrap;
-      width: 52%;
-    }
-
-    .hero-art {
-      width: 50%;
-      max-width: 440px;
-      right: calc(var(--gutter) * -1);
-    }
-  }
-
   /* ------------------------------------------------------------------------
      Escritorio (≥ 1024 px): dos columnas, ilustración a la derecha.
      ------------------------------------------------------------------------ */
@@ -218,16 +277,15 @@ import { withBase } from '@/utils/url';
 
     .hero-lead {
       max-width: 52ch;
+      font-size: var(--fs-md);
     }
 
     .hero-actions {
-      width: auto;
+      flex-wrap: wrap;
       margin-top: var(--space-8);
     }
 
     .hero-art {
-      position: relative;
-      right: auto;
       bottom: calc(var(--hero-overlap) * -1);
       align-self: end;
       justify-self: end;
