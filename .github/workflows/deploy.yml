@@ -1,0 +1,79 @@
+name: Publicar en GitHub Pages
+
+on:
+  # Se publica automáticamente al actualizar la rama principal
+  push:
+    branches: [main]
+  # Permite lanzarlo manualmente desde la pestaña "Actions"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Calcular SITE_URL y BASE_PATH
+        id: paths
+        env:
+          # Opcional: define la variable de repositorio CUSTOM_DOMAIN (Settings → Secrets and variables
+          # → Actions → Variables) si usas un dominio propio, p. ej. "camilariascos.com".
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          OWNER_LC=$(echo "$OWNER" | tr '[:upper:]' '[:lower:]')
+          REPO_LC=$(echo "$REPO" | tr '[:upper:]' '[:lower:]')
+          if [ -n "$CUSTOM_DOMAIN" ]; then
+            echo "site=https://$CUSTOM_DOMAIN" >> "$GITHUB_OUTPUT"
+            echo "base=/" >> "$GITHUB_OUTPUT"
+          elif [ "$REPO_LC" = "$OWNER_LC.github.io" ]; then
+            echo "site=https://$OWNER_LC.github.io" >> "$GITHUB_OUTPUT"
+            echo "base=/" >> "$GITHUB_OUTPUT"
+          else
+            echo "site=https://$OWNER_LC.github.io" >> "$GITHUB_OUTPUT"
+            echo "base=/$REPO" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Construir el sitio
+        env:
+          SITE_URL: ${{ steps.paths.outputs.site }}
+          BASE_PATH: ${{ steps.paths.outputs.base }}
+        run: |
+          echo "SITE_URL=$SITE_URL  BASE_PATH=$BASE_PATH"
+          npm run build
+
+      - name: Subir el sitio construido
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publicar en GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

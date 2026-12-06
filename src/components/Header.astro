@@ -1,0 +1,357 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import Menu from '@lucide/astro/icons/menu';
+import X from '@lucide/astro/icons/x';
+import { navigation, site } from '@/data/site';
+import { withBase } from '@/utils/url';
+
+interface Props {
+  isHome?: boolean;
+}
+
+const { isHome = false } = Astro.props;
+---
+
+<header class="site-header" data-header data-home={isHome ? 'true' : undefined}>
+  <div class="container container--wide header-inner">
+    <a class="brand" href={withBase(isHome ? '/#inicio' : '/')} aria-label={`${site.name}, ir al inicio`}>
+      {site.name}<span class="brand-dot" aria-hidden="true"></span>
+    </a>
+
+    <nav class="nav" aria-label="Principal">
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="menu-principal"
+        data-menu-toggle
+      >
+        <span class="visually-hidden" data-menu-label>Abrir menú</span>
+        <Menu class="icon-open" size={24} aria-hidden="true" />
+        <X class="icon-close" size={24} aria-hidden="true" />
+      </button>
+
+      <div class="menu" id="menu-principal" data-menu>
+        <ul class="menu-list" role="list">
+          {
+            navigation.map((item, i) => (
+              <li>
+                <a
+                  class="menu-link"
+                  href={withBase(item.href)}
+                  data-section={item.section}
+                  aria-current={isHome && i === 0 ? 'true' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+        <a class="btn btn--primary btn--sm menu-cta" href={withBase('/#contacto')}>
+          Hablemos <ArrowUpRight size={16} aria-hidden="true" />
+        </a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-header);
+    height: var(--header-h);
+    display: flex;
+    align-items: center;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition:
+      background-color var(--duration-base) var(--ease-out),
+      border-color var(--duration-base) var(--ease-out);
+  }
+
+  .site-header.is-scrolled {
+    background: rgb(28 28 28 / 0.88);
+    border-bottom-color: var(--border-on-dark);
+  }
+
+  /* El blur crea un "containing block" para elementos fixed: se desactiva con el menú abierto */
+  .site-header.is-scrolled:not([data-open]) {
+    -webkit-backdrop-filter: saturate(140%) blur(14px);
+    backdrop-filter: saturate(140%) blur(14px);
+  }
+
+  .site-header[data-open] {
+    background: var(--color-primary);
+    border-bottom-color: var(--border-on-dark);
+  }
+
+  .header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: var(--font-display);
+    font-weight: var(--fw-bold);
+    font-size: 1.25rem;
+    letter-spacing: var(--tracking-tight);
+    color: var(--color-secondary);
+    white-space: nowrap;
+  }
+
+  .brand-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--color-accent);
+    transform: translateY(2px);
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .brand:hover .brand-dot {
+    transform: translateY(2px) scale(1.5);
+  }
+
+  /* ---------- Botón hamburguesa (móvil / tablet) ---------- */
+  .menu-toggle {
+    position: relative;
+    z-index: calc(var(--z-menu) + 1);
+    display: inline-grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid var(--border-on-dark);
+    color: var(--color-secondary);
+    transition: background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .menu-toggle:hover {
+    background: var(--color-primary-soft);
+  }
+
+  .menu-toggle > :global(svg) {
+    grid-area: 1 / 1;
+    transition:
+      opacity var(--duration-fast) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+  }
+
+  .menu-toggle :global(.icon-close) {
+    opacity: 0;
+    transform: rotate(-90deg);
+  }
+
+  [data-open] .menu-toggle :global(.icon-open) {
+    opacity: 0;
+    transform: rotate(90deg);
+  }
+
+  [data-open] .menu-toggle :global(.icon-close) {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---------- Panel móvil ---------- */
+  .menu {
+    position: fixed;
+    inset: var(--header-h) 0 0 0;
+    z-index: var(--z-menu);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-8);
+    padding: var(--space-8) var(--gutter) var(--space-12);
+    background: var(--color-primary);
+    overflow-y: auto;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition:
+      opacity var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out),
+      visibility 0s linear var(--duration-base);
+  }
+
+  [data-open] .menu {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+  }
+
+  .menu-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .menu-link {
+    position: relative;
+    display: block;
+    padding: var(--space-4) 0;
+    border-bottom: 1px solid var(--border-on-dark);
+    font-family: var(--font-display);
+    font-size: var(--fs-xl);
+    font-weight: var(--fw-semibold);
+    color: var(--color-secondary);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .menu-link:hover,
+  .menu-link[aria-current] {
+    color: var(--color-accent);
+  }
+
+  .menu-cta {
+    align-self: flex-start;
+    min-height: 52px;
+    padding-inline: 1.75rem;
+    font-size: var(--fs-base);
+  }
+
+  /* ---------- Escritorio ---------- */
+  @media (min-width: 1024px) {
+    .menu-toggle {
+      display: none;
+    }
+
+    .menu {
+      position: static;
+      flex-direction: row;
+      align-items: center;
+      gap: var(--space-10);
+      padding: 0;
+      background: none;
+      overflow: visible;
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: none;
+    }
+
+    .menu-list {
+      flex-direction: row;
+      gap: var(--space-8);
+    }
+
+    .menu-link {
+      padding: var(--space-2) 0;
+      border: 0;
+      font-family: var(--font-body);
+      font-size: var(--fs-sm);
+      font-weight: var(--fw-medium);
+    }
+
+    .menu-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1.5px;
+      background: var(--color-accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--duration-base) var(--ease-out);
+    }
+
+    .menu-link:hover::after,
+    .menu-link[aria-current]::after {
+      transform: scaleX(1);
+    }
+
+    .menu-cta {
+      min-height: 42px;
+      padding-inline: 1.25rem;
+      font-size: var(--fs-sm);
+    }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const toggle = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const label = header?.querySelector<HTMLElement>('[data-menu-label]');
+  const menu = header?.querySelector<HTMLElement>('[data-menu]');
+  const desktop = window.matchMedia('(min-width: 1024px)');
+
+  if (header && toggle && menu && label) {
+    const setOpen = (open: boolean, returnFocus = false) => {
+      header.toggleAttribute('data-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? 'Cerrar menú' : 'Abrir menú';
+      document.body.style.overflow = open ? 'hidden' : '';
+      if (open) menu.querySelector<HTMLElement>('a')?.focus();
+      else if (returnFocus) toggle.focus();
+    };
+
+    toggle.addEventListener('click', () => setOpen(!header.hasAttribute('data-open')));
+
+    // Cerrar al elegir un enlace
+    menu.addEventListener('click', (e) => {
+      if ((e.target as HTMLElement).closest('a')) setOpen(false);
+    });
+
+    // Cerrar con Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && header.hasAttribute('data-open')) setOpen(false, true);
+    });
+
+    // Mantener el foco dentro del menú abierto
+    menu.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || !header.hasAttribute('data-open')) return;
+      const focusables = [toggle, ...menu.querySelectorAll<HTMLElement>('a')];
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    });
+
+    // Al pasar a escritorio, cerrar el panel móvil
+    desktop.addEventListener('change', (e) => {
+      if (e.matches) setOpen(false);
+    });
+
+    // Fondo sólido al hacer scroll
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // Resaltar la sección visible (solo en la portada)
+    if (header.dataset.home) {
+      const links = [...header.querySelectorAll<HTMLAnchorElement>('[data-section]')];
+      const sections = links
+        .map((link) => document.getElementById(link.dataset.section ?? ''))
+        .filter((el): el is HTMLElement => el !== null);
+
+      const updateCurrent = () => {
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+        const line = window.innerHeight * 0.4;
+        // Última sección cuyo inicio ya pasó la línea de lectura (40 % de la ventana)
+        let current = sections[0];
+        for (const section of sections) {
+          if (section.getBoundingClientRect().top <= line) current = section;
+        }
+        if (atBottom) current = sections[sections.length - 1];
+        links.forEach((link) => {
+          if (link.dataset.section === current?.id) link.setAttribute('aria-current', 'true');
+          else link.removeAttribute('aria-current');
+        });
+      };
+
+      updateCurrent();
+      window.addEventListener('scroll', updateCurrent, { passive: true });
+    }
+  }
+</script>

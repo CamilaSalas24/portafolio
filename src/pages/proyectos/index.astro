@@ -1,0 +1,74 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import ProjectCard from '@/components/ProjectCard.astro';
+import Contact from '@/components/Contact.astro';
+import { getProjects } from '@/utils/projects';
+
+const projects = await getProjects();
+---
+
+<MainLayout
+  title="Casos de estudio"
+  description="Casos de estudio de diseño UX/UI: investigación, proceso, decisiones de diseño y aprendizajes."
+>
+  <section class="section projects" aria-labelledby="proyectos-title">
+    <div class="container container--wide">
+      <header class="projects-head">
+        <p class="eyebrow">Portafolio</p>
+        <h1 class="section-title projects-title" id="proyectos-title">Casos de estudio</h1>
+        <p class="lead">
+          Cada proyecto recorre el proceso completo: contexto, investigación, decisiones de diseño y aprendizajes.
+        </p>
+      </header>
+
+      {
+        projects.length > 0 ? (
+          <ul class="projects-grid" role="list">
+            {projects.map((project, i) => (
+              <li data-reveal style={`--reveal-delay:${(i % 2) * 120}ms`}>
+                <ProjectCard project={project} headingLevel="h2" loading={i < 2 ? 'eager' : 'lazy'} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="lead">Muy pronto compartiré aquí mis casos de estudio.</p>
+        )
+      }
+    </div>
+  </section>
+  <Contact />
+</MainLayout>
+
+<style>
+  .projects {
+    padding-bottom: calc(var(--section-y) / 2);
+  }
+
+  .projects-head {
+    margin-bottom: var(--space-12);
+  }
+
+  .projects-head .eyebrow {
+    margin-bottom: var(--space-3);
+  }
+
+  .projects-title {
+    font-size: var(--fs-3xl);
+  }
+
+  .projects-head .lead {
+    margin-top: var(--space-4);
+  }
+
+  .projects-grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .projects-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-8);
+    }
+  }
+</style>

@@ -1,0 +1,150 @@
+---
+import Mail from '@lucide/astro/icons/mail';
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import BrandIcon from '@/components/ui/BrandIcon.astro';
+import { contactSection } from '@/data/home';
+import { contact, getContactChannels } from '@/data/site';
+
+const isDev = import.meta.env.DEV;
+// En producción solo se muestran los canales configurados en src/data/site.ts
+const channels = getContactChannels().filter((c) => c.configured || isDev);
+const hasEmail = contact.email.trim() !== '';
+---
+
+<section class="section contact" id="contacto" aria-labelledby="contacto-title">
+  <div class="container container--wide">
+    <div class="contact-card" data-reveal>
+      <span class="contact-icon" aria-hidden="true"><Mail size={28} stroke-width={1.5} /></span>
+
+      <div class="contact-copy">
+        <h2 class="section-title contact-title" id="contacto-title">{contactSection.title}</h2>
+        <p class="lead">{contactSection.description}</p>
+
+        {
+          channels.length > 0 && (
+            <ul class="channels" role="list" aria-label="Canales de contacto">
+              {channels.map((c) => (
+                <li>
+                  {c.configured ? (
+                    <a
+                      class="channel"
+                      href={c.href}
+                      {...(c.id !== 'email' && { target: '_blank', rel: 'noopener noreferrer' })}
+                    >
+                      <BrandIcon name={c.id} size={18} />
+                      {c.label}
+                      {c.id !== 'email' && <span class="visually-hidden">(se abre en una pestaña nueva)</span>}
+                    </a>
+                  ) : (
+                    <span class="channel channel--pending" title="Configúralo en src/data/site.ts">
+                      <BrandIcon name={c.id} size={18} />
+                      {c.label} · pendiente
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+
+      {
+        hasEmail && (
+          <a class="btn btn--primary contact-cta" href={`mailto:${contact.email}`}>
+            Escríbeme <ArrowUpRight aria-hidden="true" />
+          </a>
+        )
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding-top: calc(var(--section-y) / 2);
+  }
+
+  .contact-card {
+    position: relative;
+    display: grid;
+    gap: var(--space-6);
+    padding: clamp(1.75rem, 1rem + 3.5vw, 3.5rem);
+    border-radius: var(--radius-xl);
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgb(181 138 69 / 0.16), transparent 55%),
+      var(--color-primary-raised);
+    border: 1px solid var(--border-on-dark);
+    overflow: hidden;
+  }
+
+  .contact-icon {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-on-dark);
+    background: var(--color-primary);
+    color: var(--color-accent);
+  }
+
+  .contact-title {
+    font-size: var(--fs-xl);
+  }
+
+  .contact-copy .lead {
+    margin-top: var(--space-3);
+  }
+
+  .channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .channel {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    padding: 0.55rem 1rem;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-on-dark);
+    font-size: var(--fs-sm);
+    font-weight: var(--fw-medium);
+    color: var(--color-secondary);
+    transition:
+      border-color var(--duration-fast) var(--ease-out),
+      color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out);
+  }
+
+  a.channel:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: rgb(181 138 69 / 0.08);
+  }
+
+  .channel--pending {
+    border-style: dashed;
+    opacity: 0.55;
+    cursor: help;
+  }
+
+  .contact-cta {
+    justify-self: start;
+  }
+
+  @media (min-width: 1024px) {
+    .contact-card {
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: var(--space-10);
+    }
+
+    .contact-icon {
+      align-self: start;
+    }
+  }
+</style>

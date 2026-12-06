@@ -1,0 +1,149 @@
+---
+import { process } from '@/data/home';
+---
+
+<section class="section process" id="proceso" aria-labelledby="proceso-title">
+  <div class="container container--wide">
+    <div class="process-panel">
+      <header class="process-head" data-reveal>
+        <p class="eyebrow">{process.eyebrow}</p>
+        <h2 class="section-title" id="proceso-title">{process.title}</h2>
+      </header>
+
+      <ol class="steps" role="list">
+        {
+          process.steps.map(({ title, description, icon: Icon }, i) => (
+            <li class="step" data-reveal style={`--reveal-delay:${i * 110}ms`}>
+              <span class="step-icon">
+                <Icon size={26} stroke-width={1.6} aria-hidden="true" />
+              </span>
+              <div class="step-text">
+                <span class="step-number">
+                  <span class="visually-hidden">Etapa </span>0{i + 1}
+                </span>
+                <h3 class="step-title">{title}</h3>
+                <p class="step-desc">{description}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<style>
+  .process {
+    padding-top: calc(var(--section-y) / 2);
+  }
+
+  .process-panel {
+    border-radius: var(--radius-xl);
+    padding: clamp(1.75rem, 1rem + 3.5vw, 4rem);
+    background: var(--color-primary-raised);
+    border: 1px solid var(--border-on-dark);
+  }
+
+  .process-head .eyebrow {
+    margin-bottom: var(--space-3);
+  }
+
+  .process-head .section-title {
+    max-width: 14ch;
+  }
+
+  .steps {
+    --icon: 64px;
+    position: relative;
+    display: grid;
+    gap: var(--space-8);
+    margin-top: var(--space-12);
+  }
+
+  /* Línea conectora (vertical en móvil) */
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: calc(var(--icon) / 2);
+    bottom: calc(var(--icon) / 2);
+    left: calc(var(--icon) / 2);
+    width: 1px;
+    background: linear-gradient(var(--color-accent), rgb(181 138 69 / 0.15));
+  }
+
+  .step {
+    position: relative;
+    display: flex;
+    gap: var(--space-5);
+    align-items: flex-start;
+  }
+
+  .step-icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: var(--icon);
+    height: var(--icon);
+    border-radius: var(--radius-md);
+    background: var(--color-secondary);
+    color: var(--color-primary);
+    box-shadow: 0 0 0 8px var(--color-primary-raised);
+    transition:
+      transform var(--duration-base) var(--ease-out),
+      background-color var(--duration-base) var(--ease-out);
+  }
+
+  .step:hover .step-icon {
+    transform: translateY(-4px);
+    background: var(--color-accent);
+  }
+
+  .step-number {
+    display: block;
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    letter-spacing: 0.12em;
+    color: var(--color-accent);
+  }
+
+  .step-title {
+    margin-top: var(--space-1);
+    font-size: var(--fs-lg);
+  }
+
+  .step-desc {
+    margin-top: var(--space-1);
+    font-size: var(--fs-sm);
+    color: var(--text-on-dark-muted);
+    max-width: 30ch;
+  }
+
+  @media (min-width: 1024px) {
+    .steps {
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-6);
+    }
+
+    /* Línea conectora horizontal */
+    .steps::before {
+      top: calc(var(--icon) / 2);
+      bottom: auto;
+      left: calc(100% / 8);
+      right: calc(100% / 8);
+      width: auto;
+      height: 1px;
+      background: linear-gradient(90deg, var(--color-accent), rgb(181 138 69 / 0.25));
+    }
+
+    .step {
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .step-desc {
+      margin-inline: auto;
+    }
+  }
+</style>

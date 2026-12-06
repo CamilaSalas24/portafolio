@@ -1,0 +1,55 @@
+---
+import ArrowUpRight from '@lucide/astro/icons/arrow-up-right';
+import BrandIcon from '@/components/ui/BrandIcon.astro';
+
+interface Props {
+  figmaUrl?: string;
+  behanceUrl?: string;
+}
+
+const { figmaUrl, behanceUrl } = Astro.props;
+
+// Solo se renderizan los enlaces que tienen URL configurada.
+const links = [
+  figmaUrl && { href: figmaUrl, label: 'Ver prototipo en Figma', icon: 'figma' as const },
+  behanceUrl && { href: behanceUrl, label: 'Ver proyecto en Behance', icon: 'behance' as const },
+].filter((l): l is { href: string; label: string; icon: 'figma' | 'behance' } => Boolean(l));
+---
+
+{
+  links.length > 0 && (
+    <ul class="ext-links" role="list">
+      {links.map((link, i) => (
+        <li>
+          <a
+            class:list={['btn', i === 0 ? 'btn--primary' : 'btn--ghost']}
+            href={link.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <BrandIcon name={link.icon} size={18} />
+            {link.label}
+            <ArrowUpRight aria-hidden="true" />
+            <span class="visually-hidden">(se abre en una pestaña nueva)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+<style>
+  .ext-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 479px) {
+    .ext-links,
+    .ext-links li,
+    .ext-links .btn {
+      width: 100%;
+    }
+  }
+</style>

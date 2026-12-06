@@ -1,0 +1,212 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import { Image } from 'astro:assets';
+import avatar from '@/assets/images/hero-avatar.webp';
+import { hero } from '@/data/home';
+import { withBase } from '@/utils/url';
+---
+
+<section class="hero" id="inicio" aria-labelledby="hero-title">
+  <div class="container container--wide hero-grid">
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow">{hero.eyebrow}</p>
+      <h1 class="hero-title" id="hero-title">{hero.title}</h1>
+      <p class="lead hero-lead">{hero.description}</p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href={withBase(hero.primaryCta.href)}>
+          {hero.primaryCta.label}
+          <ArrowRight aria-hidden="true" />
+        </a>
+        <a class="btn btn--ghost" href={withBase(hero.secondaryCta.href)}>{hero.secondaryCta.label}</a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <span class="hero-art-shape" aria-hidden="true"></span>
+      <span class="hero-art-spark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <figure class="hero-avatar">
+        <Image
+          src={avatar}
+          alt="Ilustración de Camila Riascos: cabello negro largo, gafas, auriculares negros con detalles dorados, trabajando en su portátil"
+          widths={[400, 640, 900, 1199]}
+          sizes="(min-width: 1024px) 470px, (min-width: 768px) 400px, 82vw"
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    padding-block: var(--space-10) var(--space-12);
+    overflow: hidden;
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: var(--space-10);
+    align-items: center;
+  }
+
+  .hero-copy {
+    max-width: 640px;
+  }
+
+  .hero-eyebrow {
+    margin-bottom: var(--space-5);
+  }
+
+  .hero-title {
+    font-size: var(--fs-3xl);
+    line-height: var(--lh-tight);
+    letter-spacing: -0.03em;
+    color: var(--color-secondary);
+  }
+
+  .hero-lead {
+    margin-top: var(--space-6);
+    color: var(--text-on-dark-muted);
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+
+  /* --- Avatar ------------------------------------------------------------
+     Móvil: va debajo del texto (orden del DOM), centrado.
+     La imagen original se muestra completa (object-fit: contain) dentro de
+     un marco en arco que retoma las formas de la propia ilustración. */
+  .hero-art {
+    position: relative;
+    width: min(100%, 340px);
+    justify-self: center;
+    padding: var(--space-6) var(--space-5) 0 0;
+  }
+
+  .hero-avatar {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    aspect-ratio: 1199 / 1312;
+    border-radius: 999px 999px var(--radius-xl) var(--radius-xl);
+    overflow: hidden;
+    background: var(--color-secondary);
+    box-shadow:
+      0 0 0 1px rgb(181 138 69 / 0.5),
+      0 28px 60px -28px rgb(0 0 0 / 0.8);
+  }
+
+  .hero-avatar :global(img) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  /* Forma dorada detrás del avatar (integra la ilustración con el fondo oscuro) */
+  .hero-art-shape {
+    position: absolute;
+    z-index: 0;
+    right: 0;
+    bottom: -7%;
+    width: 64%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  /* Destello decorativo */
+  .hero-art-spark {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    right: 0;
+    width: 40px;
+    height: 40px;
+  }
+
+  .hero-art-spark i {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 3px;
+    height: 14px;
+    border-radius: 3px;
+    background: var(--color-accent);
+    transform-origin: 50% 100%;
+  }
+
+  .hero-art-spark i:nth-child(1) { transform: translateX(-50%) rotate(-50deg) translateY(-12px); }
+  .hero-art-spark i:nth-child(2) { transform: translateX(-50%) rotate(0deg) translateY(-16px); }
+  .hero-art-spark i:nth-child(3) { transform: translateX(-50%) rotate(50deg) translateY(-12px); }
+
+  /* Entrada suave del Hero (sin depender de JS) */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-copy > * {
+      animation: rise var(--duration-slow) var(--ease-out) both;
+    }
+    .hero-copy > :nth-child(2) { animation-delay: 80ms; }
+    .hero-copy > :nth-child(3) { animation-delay: 160ms; }
+    .hero-copy > :nth-child(4) { animation-delay: 240ms; }
+
+    .hero-art {
+      animation: fade 1s var(--ease-out) 200ms both;
+    }
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes fade {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 479px) {
+    .hero-actions .btn {
+      flex: 1 1 100%;
+    }
+  }
+
+  @media (min-width: 768px) {
+    .hero {
+      padding-top: var(--space-16);
+    }
+
+    .hero-art {
+      width: min(100%, 420px);
+    }
+  }
+
+  /* Escritorio: dos columnas, avatar a la derecha */
+  @media (min-width: 1024px) {
+    .hero {
+      padding-block: var(--space-8);
+    }
+
+    .hero-grid {
+      grid-template-columns: 1.1fr 0.9fr;
+      min-height: min(calc(100vh - var(--header-h)), 760px);
+      gap: var(--space-8);
+    }
+
+    .hero-copy {
+      padding-block: var(--space-16);
+    }
+
+    .hero-art {
+      justify-self: end;
+      width: 100%;
+      max-width: 500px;
+      padding: var(--space-8) var(--space-8) var(--space-6) 0;
+    }
+  }
+</style>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <!-- IMAGEN DEMOSTRATIVA — reemplazar por material real del proyecto -->
+  <rect width="1200" height="700" fill="#E2D8C5"/>
+  
+  <g fill="none" stroke="#1C1C1C" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round">
+    <rect x="110" y="70" width="280" height="540" rx="18" fill="#EDE6D8" />
+    <rect x="134" y="98" width="232" height="151.20000000000002" rx="8"/>
+    <line x1="134" y1="98" x2="366" y2="249.20000000000002"/>
+    <line x1="366" y1="98" x2="134" y2="249.20000000000002"/>
+    <line x1="134" y1="313" x2="306" y2="313"/>
+    <line x1="134" y1="350.8" x2="250" y2="350.8"/>
+    <rect x="134" y="394" width="232" height="64.8" rx="8"/>
+    <rect x="134" y="480.4" width="232" height="64.8" rx="8"/>
+  </g>
+  <g fill="none" stroke="#1C1C1C" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round">
+    <rect x="460" y="70" width="280" height="540" rx="18" fill="#EDE6D8" />
+    <rect x="484" y="98" width="232" height="151.20000000000002" rx="8"/>
+    <line x1="484" y1="98" x2="716" y2="249.20000000000002"/>
+    <line x1="716" y1="98" x2="484" y2="249.20000000000002"/>
+    <line x1="484" y1="313" x2="656" y2="313"/>
+    <line x1="484" y1="350.8" x2="600" y2="350.8"/>
+    <rect x="484" y="394" width="232" height="64.8" rx="8"/>
+    <rect x="484" y="480.4" width="232" height="64.8" rx="8"/>
+  </g>
+  <g fill="none" stroke="#1C1C1C" stroke-opacity="0.55" stroke-width="3" stroke-linecap="round">
+    <rect x="810" y="70" width="280" height="540" rx="18" fill="#EDE6D8" />
+    <rect x="834" y="98" width="232" height="151.20000000000002" rx="8"/>
+    <line x1="834" y1="98" x2="1066" y2="249.20000000000002"/>
+    <line x1="1066" y1="98" x2="834" y2="249.20000000000002"/>
+    <line x1="834" y1="313" x2="1006" y2="313"/>
+    <line x1="834" y1="350.8" x2="950" y2="350.8"/>
+    <rect x="834" y="394" width="232" height="64.8" rx="8"/>
+    <rect x="834" y="480.4" width="232" height="64.8" rx="8"/>
+  </g>
+  <rect x="40" y="636" width="315" height="36" rx="18" fill="#1C1C1C" opacity="0.9"/>
+  <text x="60" y="660" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#EDE6D8">Wireframes · demostración</text>
+</svg>

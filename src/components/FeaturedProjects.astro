@@ -1,0 +1,74 @@
+---
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import ProjectCard from '@/components/ProjectCard.astro';
+import { featured } from '@/data/home';
+import { getFeaturedProjects, getProjects } from '@/utils/projects';
+import { withBase } from '@/utils/url';
+
+const projects = await getFeaturedProjects();
+const total = (await getProjects()).length;
+---
+
+<section class="section featured" id="casos" aria-labelledby="casos-title">
+  <div class="container container--wide">
+    <header class="featured-head" data-reveal>
+      <div>
+        <p class="eyebrow">{featured.eyebrow}</p>
+        <h2 class="section-title" id="casos-title">{featured.title}</h2>
+        <p class="lead featured-lead">{featured.description}</p>
+      </div>
+      {
+        total > 0 && (
+          <a class="link-arrow" href={withBase('/proyectos/')}>
+            Ver todos los casos <ArrowRight aria-hidden="true" />
+          </a>
+        )
+      }
+    </header>
+
+    {
+      projects.length > 0 ? (
+        <ul class="featured-grid" role="list">
+          {projects.map((project, i) => (
+            <li data-reveal style={`--reveal-delay:${i * 120}ms`}>
+              <ProjectCard project={project} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class="lead">Muy pronto compartiré aquí mis casos de estudio.</p>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .featured-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--space-6);
+    margin-bottom: var(--space-10);
+  }
+
+  .featured-head .eyebrow {
+    margin-bottom: var(--space-3);
+  }
+
+  .featured-lead {
+    margin-top: var(--space-4);
+  }
+
+  .featured-grid {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  @media (min-width: 768px) {
+    .featured-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-8);
+    }
+  }
+</style>

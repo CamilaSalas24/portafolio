@@ -1,0 +1,385 @@
+@import './tokens.css';
+
+/* ==========================================================================
+   Reset mínimo
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: calc(var(--header-h) + 16px);
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--bg-page);
+  color: var(--text-on-dark);
+  font-family: var(--font-body);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+p,
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: break-word;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+  padding: 0;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-primary);
+}
+
+/* ==========================================================================
+   Accesibilidad
+   ========================================================================== */
+:focus {
+  outline: none;
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+.on-light :focus-visible,
+.surface :focus-visible {
+  box-shadow: var(--focus-ring-light);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 100;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-primary);
+  font-weight: var(--fw-semibold);
+  transform: translateY(-200%);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* ==========================================================================
+   Layout
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.container--wide {
+  max-width: calc(var(--container-wide) + var(--gutter) * 2);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+/* Superficie beige (30 %) */
+.surface {
+  background: var(--bg-surface);
+  color: var(--text-on-light);
+}
+
+.panel {
+  border-radius: var(--radius-xl);
+  padding: clamp(1.75rem, 1rem + 3.5vw, 4rem);
+}
+
+/* ==========================================================================
+   Tipografía utilitaria
+   ========================================================================== */
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.surface .eyebrow,
+.on-light .eyebrow {
+  color: var(--color-accent-ink);
+}
+
+.section-title {
+  font-size: var(--fs-2xl);
+  line-height: var(--lh-tight);
+}
+
+.lead {
+  font-size: var(--fs-md);
+  color: var(--text-on-dark-muted);
+  max-width: 58ch;
+}
+
+.surface .lead,
+.on-light .lead {
+  color: var(--text-on-light-muted);
+}
+
+/* ==========================================================================
+   Botones
+   ========================================================================== */
+.btn {
+  --btn-bg: transparent;
+  --btn-fg: currentColor;
+  --btn-border: currentColor;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  border: 1.5px solid var(--btn-border);
+  border-radius: var(--radius-pill);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    color var(--duration-fast) var(--ease-out),
+    border-color var(--duration-fast) var(--ease-out),
+    transform var(--duration-fast) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.btn svg {
+  width: 1.05em;
+  height: 1.05em;
+  flex-shrink: 0;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn:active {
+  transform: var(--press-scale);
+}
+
+.btn--primary {
+  --btn-bg: var(--color-accent);
+  --btn-fg: var(--color-primary);
+  --btn-border: var(--color-accent);
+}
+
+.btn--primary:hover {
+  --btn-bg: var(--color-accent-strong);
+  --btn-border: var(--color-accent-strong);
+  box-shadow: var(--shadow-accent);
+}
+
+.btn--ghost {
+  --btn-fg: var(--color-secondary);
+  --btn-border: rgb(237 230 216 / 0.55);
+}
+
+.btn--ghost:hover {
+  --btn-bg: var(--color-secondary);
+  --btn-fg: var(--color-primary);
+  --btn-border: var(--color-secondary);
+}
+
+.surface .btn--ghost,
+.on-light .btn--ghost {
+  --btn-fg: var(--color-primary);
+  --btn-border: rgb(28 28 28 / 0.4);
+}
+
+.surface .btn--ghost:hover,
+.on-light .btn--ghost:hover {
+  --btn-bg: var(--color-primary);
+  --btn-fg: var(--color-secondary);
+  --btn-border: var(--color-primary);
+}
+
+.btn--sm {
+  min-height: 40px;
+  padding: 0.6rem 1.1rem;
+  font-size: var(--fs-sm);
+}
+
+/* Enlace de texto con flecha */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding-block: var(--space-1);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-sm);
+  color: var(--color-secondary);
+  background: linear-gradient(var(--color-accent), var(--color-accent)) left bottom / 100% 1.5px no-repeat;
+  transition: color var(--duration-fast) var(--ease-out), background-size var(--duration-base) var(--ease-out);
+}
+
+.link-arrow svg {
+  width: 1em;
+  height: 1em;
+  transition: transform var(--duration-base) var(--ease-out);
+}
+
+.link-arrow:hover {
+  color: var(--color-accent);
+}
+
+.link-arrow:hover svg {
+  transform: translateX(4px);
+}
+
+/* Chip / etiqueta */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-ink);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+}
+
+.chip--outline {
+  background: transparent;
+  border: 1px dashed currentColor;
+}
+
+.on-dark .chip,
+.chip.on-dark {
+  color: var(--color-accent);
+}
+
+/* ==========================================================================
+   Animación de aparición (solo con JS y sin reduced-motion)
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-reveal] {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity var(--duration-slow) var(--ease-out),
+      transform var(--duration-slow) var(--ease-out);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

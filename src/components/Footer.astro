@@ -1,0 +1,142 @@
+---
+import BrandIcon from '@/components/ui/BrandIcon.astro';
+import { contact, navigation, site } from '@/data/site';
+import { withBase } from '@/utils/url';
+
+const socials = contact.links.filter((l) => l.value.trim() !== '');
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container container--wide footer-inner">
+    <div class="footer-brand">
+      <a class="footer-name" href={withBase('/')}>
+        {site.name}<span class="dot" aria-hidden="true"></span>
+      </a>
+      <p class="footer-role">{site.roleEs}</p>
+    </div>
+
+    <nav aria-label="Pie de página">
+      <ul class="footer-nav" role="list">
+        {
+          navigation.map((item) => (
+            <li>
+              <a href={withBase(item.href)}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    {
+      socials.length > 0 && (
+        <ul class="footer-social" role="list" aria-label="Redes">
+          {socials.map((s) => (
+            <li>
+              <a href={s.value} target="_blank" rel="noopener noreferrer" aria-label={`${s.label} (se abre en una pestaña nueva)`}>
+                <BrandIcon name={s.id} size={20} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </div>
+  <div class="container container--wide">
+    <p class="footer-copy">© {year} {site.name}. Todos los derechos reservados.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    padding-block: var(--space-12) var(--space-8);
+    border-top: 1px solid var(--border-on-dark);
+  }
+
+  .footer-inner {
+    display: grid;
+    gap: var(--space-8);
+  }
+
+  .footer-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-family: var(--font-display);
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-md);
+  }
+
+  .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .footer-role {
+    margin-top: var(--space-1);
+    font-size: var(--fs-xs);
+    color: var(--color-accent);
+    letter-spacing: 0.04em;
+  }
+
+  .footer-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+  }
+
+  .footer-nav a {
+    display: inline-block;
+    padding-block: var(--space-2);
+    font-size: var(--fs-sm);
+    color: var(--text-on-dark-muted);
+    transition: color var(--duration-fast) var(--ease-out);
+  }
+
+  .footer-nav a:hover {
+    color: var(--color-accent);
+  }
+
+  .footer-social {
+    display: flex;
+    gap: var(--space-2);
+  }
+
+  .footer-social a {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: var(--color-secondary);
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      background-color var(--duration-fast) var(--ease-out);
+  }
+
+  .footer-social a:hover {
+    color: var(--color-accent);
+    background: var(--color-primary-raised);
+  }
+
+  .footer-copy {
+    margin-top: var(--space-10);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-on-dark);
+    font-size: var(--fs-xs);
+    color: var(--text-on-dark-muted);
+  }
+
+  @media (min-width: 768px) {
+    .footer-inner {
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+    }
+
+    .footer-nav {
+      justify-content: center;
+    }
+  }
+</style>

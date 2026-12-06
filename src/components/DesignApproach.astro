@@ -1,0 +1,164 @@
+---
+import User from '@lucide/astro/icons/user';
+import Target from '@lucide/astro/icons/target';
+import Monitor from '@lucide/astro/icons/monitor';
+import { approach } from '@/data/home';
+
+const [people, business, product] = approach.pillars;
+---
+
+<section class="section approach" id="enfoque" aria-labelledby="enfoque-title">
+  <div class="container container--wide">
+    <div class="panel surface approach-panel" data-reveal>
+      <div class="approach-copy">
+        <p class="eyebrow">{approach.eyebrow}</p>
+        <h2 class="section-title" id="enfoque-title">{approach.title}</h2>
+        <p class="lead">{approach.description}</p>
+
+        <ul class="approach-legend" role="list">
+          {
+            approach.pillars.map((p) => (
+              <li>
+                <strong>{p.title}</strong> · {p.detail}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <figure class="approach-figure">
+        <svg
+          class="venn"
+          viewBox="0 0 420 390"
+          role="img"
+          aria-labelledby="venn-title venn-desc"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <title id="venn-title">Diagrama de diseño con propósito</title>
+          <desc id="venn-desc">
+            Tres círculos superpuestos: Personas, Negocio y Producto. La intersección de los tres representa
+            el punto donde el diseño genera valor.
+          </desc>
+          <defs>
+            <clipPath id="clip-people"><circle cx="210" cy="135" r="118"></circle></clipPath>
+            <clipPath id="clip-business"><circle cx="142" cy="253" r="118"></circle></clipPath>
+            <clipPath id="clip-people-business" clip-path="url(#clip-people)">
+              <circle cx="142" cy="253" r="118"></circle>
+            </clipPath>
+          </defs>
+
+          <!-- Intersecciones por pares -->
+          <g fill="#B58A45" fill-opacity="0.18">
+            <circle cx="142" cy="253" r="118" clip-path="url(#clip-people)"></circle>
+            <circle cx="278" cy="253" r="118" clip-path="url(#clip-people)"></circle>
+            <circle cx="278" cy="253" r="118" clip-path="url(#clip-business)"></circle>
+          </g>
+          <!-- Intersección central -->
+          <g class="venn-core">
+            <circle cx="278" cy="253" r="118" fill="#B58A45" clip-path="url(#clip-people-business)"></circle>
+          </g>
+
+          <!-- Contornos -->
+          <g fill="none" stroke="#7A5826" stroke-width="1.5">
+            <circle cx="210" cy="135" r="118"></circle>
+            <circle cx="142" cy="253" r="118"></circle>
+            <circle cx="278" cy="253" r="118"></circle>
+          </g>
+
+          <!-- Etiquetas -->
+          <g text-anchor="middle">
+            <User x="196" y="44" size={28} color="#1C1C1C" stroke-width="1.6" aria-hidden="true" />
+            <text x="210" y="96" class="venn-title">{people.title}</text>
+            <text x="210" y="116" class="venn-detail">({people.detail.toLowerCase()})</text>
+
+            <Target x="84" y="232" size={28} color="#1C1C1C" stroke-width="1.6" aria-hidden="true" />
+            <text x="98" y="284" class="venn-title">{business.title}</text>
+            <text x="98" y="304" class="venn-detail">({business.detail.toLowerCase()})</text>
+
+            <Monitor x="308" y="232" size={28} color="#1C1C1C" stroke-width="1.6" aria-hidden="true" />
+            <text x="322" y="284" class="venn-title">{product.title}</text>
+            <text x="322" y="304" class="venn-detail">({product.detail.toLowerCase()})</text>
+          </g>
+        </svg>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<style>
+  .approach {
+    padding-bottom: calc(var(--section-y) / 2);
+  }
+
+  .approach-panel {
+    display: grid;
+    gap: var(--space-10);
+    align-items: center;
+  }
+
+  .approach-copy .eyebrow {
+    margin-bottom: var(--space-3);
+  }
+
+  .approach-copy .lead {
+    margin-top: var(--space-4);
+  }
+
+  .approach-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-on-light);
+    font-size: var(--fs-sm);
+    color: var(--text-on-light-muted);
+  }
+
+  .approach-legend strong {
+    color: var(--text-on-light);
+    font-weight: var(--fw-semibold);
+  }
+
+  .approach-figure {
+    width: 100%;
+    max-width: 460px;
+    justify-self: center;
+  }
+
+  .venn {
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .venn-title {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    fill: var(--color-primary);
+  }
+
+  .venn-detail {
+    font-family: var(--font-body);
+    font-size: 13px;
+    fill: rgb(28 28 28 / 0.72);
+  }
+
+  .venn-core {
+    transform-box: view-box;
+    transform-origin: 210px 214px;
+    transition: transform var(--duration-base) var(--ease-out);
+  }
+
+  .approach-figure:hover .venn-core {
+    transform: scale(1.08);
+  }
+
+  @media (min-width: 1024px) {
+    .approach-panel {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-16);
+    }
+  }
+</style>

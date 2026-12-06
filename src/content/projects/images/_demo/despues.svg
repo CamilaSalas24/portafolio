@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" width="1200" height="700">
+  <!-- IMAGEN DEMOSTRATIVA — reemplazar por material real del proyecto -->
+  <rect width="1200" height="700" fill="#1C1C1C"/>
+  
+  <g>
+    <rect x="450" y="60" width="300" height="560" rx="28" fill="#1C1C1C"/>
+    <rect x="462" y="72" width="276" height="536" rx="20" fill="#EDE6D8"/>
+    <rect x="482" y="104" width="150" height="16" rx="8" fill="#1C1C1C"/>
+    <rect x="482" y="132" width="105" height="10" rx="5" fill="#1C1C1C" opacity="0.4"/>
+    <rect x="482" y="164" width="236" height="140" rx="16" fill="#B58A45" opacity="1"/>
+    <rect x="482" y="320" width="236" height="44" rx="12" fill="#1C1C1C" opacity="0.08"/>
+    <rect x="482" y="376" width="236" height="44" rx="12" fill="#1C1C1C" opacity="0.08"/>
+    <rect x="482" y="544" width="236" height="44" rx="22" fill="#1C1C1C"/>
+  </g>
+  <rect x="40" y="636" width="282" height="36" rx="18" fill="#EDE6D8" opacity="0.9"/>
+  <text x="60" y="660" font-family="Inter, sans-serif" font-size="16" font-weight="600" fill="#1C1C1C">Después · demostración</text>
+</svg>

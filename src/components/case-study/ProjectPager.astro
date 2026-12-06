@@ -1,0 +1,91 @@
+---
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import ArrowRight from '@lucide/astro/icons/arrow-right';
+import { projectHref, type Project } from '@/utils/projects';
+import { withBase } from '@/utils/url';
+
+interface Props {
+  prev?: Project;
+  next?: Project;
+}
+
+const { prev, next } = Astro.props;
+---
+
+{
+  (prev || next) && (
+    <nav class="pager" aria-label="Otros casos de estudio">
+      {prev ? (
+        <a class="pager-link" href={withBase(projectHref(prev))} rel="prev">
+          <span class="pager-label">
+            <ArrowLeft size={16} aria-hidden="true" /> Caso anterior
+          </span>
+          <span class="pager-title">{prev.data.title}</span>
+        </a>
+      ) : (
+        <span />
+      )}
+      {next && (
+        <a class="pager-link pager-link--next" href={withBase(projectHref(next))} rel="next">
+          <span class="pager-label">
+            Siguiente caso <ArrowRight size={16} aria-hidden="true" />
+          </span>
+          <span class="pager-title">{next.data.title}</span>
+        </a>
+      )}
+    </nav>
+  )
+}
+
+<style>
+  .pager {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .pager-link {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-on-dark);
+    background: var(--color-primary-raised);
+    transition:
+      border-color var(--duration-base) var(--ease-out),
+      transform var(--duration-base) var(--ease-out);
+  }
+
+  .pager-link:hover {
+    border-color: var(--color-accent);
+    transform: translateY(-3px);
+  }
+
+  .pager-label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .pager-title {
+    font-family: var(--font-display);
+    font-weight: var(--fw-bold);
+    font-size: var(--fs-lg);
+    line-height: var(--lh-snug);
+  }
+
+  @media (min-width: 768px) {
+    .pager {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .pager-link--next {
+      text-align: right;
+      justify-items: end;
+    }
+  }
+</style>

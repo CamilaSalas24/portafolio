@@ -1,0 +1,101 @@
+---
+import type { MarkdownHeading } from 'astro';
+
+interface Props {
+  headings: MarkdownHeading[];
+}
+
+const items = Astro.props.headings.filter((h) => h.depth === 2);
+---
+
+{
+  items.length > 1 && (
+    <nav class="toc" aria-label="Contenido del caso de estudio">
+      <p class="toc-title">En este caso</p>
+      <ol class="toc-list" role="list">
+        {items.map((h, i) => (
+          <li>
+            <a href={`#${h.slug}`} data-toc-link={h.slug}>
+              <span class="toc-num" aria-hidden="true">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              {h.text}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  )
+}
+
+<style>
+  .toc {
+    position: sticky;
+    top: calc(var(--header-h) + var(--space-6));
+  }
+
+  .toc-title {
+    margin-bottom: var(--space-4);
+    font-size: var(--fs-xs);
+    font-weight: var(--fw-semibold);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+
+  .toc-list {
+    display: grid;
+    gap: 2px;
+    border-left: 1px solid var(--border-on-dark);
+  }
+
+  .toc-list a {
+    display: flex;
+    gap: var(--space-3);
+    margin-left: -1px;
+    padding: 0.45rem 0 0.45rem var(--space-4);
+    border-left: 2px solid transparent;
+    font-size: var(--fs-sm);
+    line-height: 1.4;
+    color: var(--text-on-dark-muted);
+    transition:
+      color var(--duration-fast) var(--ease-out),
+      border-color var(--duration-fast) var(--ease-out);
+  }
+
+  .toc-num {
+    font-variant-numeric: tabular-nums;
+    color: rgb(237 230 216 / 0.4);
+  }
+
+  .toc-list a:hover,
+  .toc-list a[aria-current] {
+    color: var(--color-secondary);
+    border-left-color: var(--color-accent);
+  }
+
+  .toc-list a[aria-current] .toc-num {
+    color: var(--color-accent);
+  }
+</style>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]')];
+  const targets = links
+    .map((l) => document.getElementById(l.dataset.tocLink ?? ''))
+    .filter((el): el is HTMLElement => el !== null);
+
+  if (targets.length) {
+    const update = () => {
+      const line = window.innerHeight * 0.45;
+      // Último encabezado que ya cruzó la mitad superior de la ventana
+      let current: HTMLElement | undefined;
+      for (const t of targets) if (t.getBoundingClientRect().top <= line) current = t;
+      links.forEach((l) =>
+        current && l.dataset.tocLink === current.id ? l.setAttribute('aria-current', 'true') : l.removeAttribute('aria-current'),
+      );
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+</script>

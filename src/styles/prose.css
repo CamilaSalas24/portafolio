@@ -1,0 +1,217 @@
+/* ==========================================================================
+   Estilos del contenido Markdown de los casos de estudio (.prose)
+   Superficie beige (30 %) con texto oscuro y acentos en --color-accent-ink.
+
+   Bloques especiales disponibles en Markdown (ver README):
+     .cs-compare  → comparación lado a lado (p. ej. antes / después)
+     .cs-grid     → rejilla de 2–3 tarjetas de texto
+     > cita       → hallazgo / insight destacado
+     ![alt](img)
+     *pie*        → imagen con pie de foto (cursiva en la línea siguiente)
+   ========================================================================== */
+
+.prose {
+  max-width: var(--prose-max);
+  margin-inline: auto;
+  color: var(--text-on-light);
+  font-size: var(--fs-md);
+  line-height: 1.75;
+}
+
+.prose > * + * {
+  margin-top: 1.25em;
+}
+
+/* ---------- Encabezados ---------- */
+.prose h2 {
+  position: relative;
+  margin-top: 3.5em;
+  padding-top: 1.25em;
+  border-top: 1px solid var(--border-on-light);
+  font-size: var(--fs-xl);
+  line-height: var(--lh-snug);
+  scroll-margin-top: calc(var(--header-h) + 24px);
+  counter-increment: cs-section;
+}
+
+.prose {
+  counter-reset: cs-section;
+}
+
+.prose h2::before {
+  content: counter(cs-section, decimal-leading-zero);
+  display: block;
+  margin-bottom: 0.5em;
+  font-family: var(--font-body);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--tracking-eyebrow);
+  color: var(--color-accent-ink);
+}
+
+.prose > h2:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.prose h3 {
+  margin-top: 2.25em;
+  font-size: var(--fs-lg);
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+.prose h2 + *,
+.prose h3 + * {
+  margin-top: 0.75em;
+}
+
+/* ---------- Texto ---------- */
+.prose p,
+.prose li {
+  color: rgb(28 28 28 / 0.82);
+}
+
+.prose strong {
+  color: var(--text-on-light);
+  font-weight: var(--fw-semibold);
+}
+
+.prose a {
+  color: var(--color-accent-ink);
+  font-weight: var(--fw-medium);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+.prose a:hover {
+  color: var(--color-primary);
+}
+
+.prose ul,
+.prose ol {
+  padding-left: 1.25em;
+}
+
+.prose li + li {
+  margin-top: 0.5em;
+}
+
+.prose li::marker {
+  color: var(--color-accent-ink);
+  font-weight: var(--fw-semibold);
+}
+
+.prose code {
+  padding: 0.15em 0.4em;
+  border-radius: 6px;
+  background: var(--color-secondary-deep);
+  font-size: 0.88em;
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--border-on-light);
+  margin-block: 3em;
+}
+
+/* ---------- Cita / hallazgo ---------- */
+.prose blockquote {
+  position: relative;
+  padding: 1.25em 1.5em;
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background: var(--color-secondary-deep);
+  font-size: var(--fs-md);
+}
+
+.prose blockquote p {
+  color: var(--text-on-light);
+}
+
+/* ---------- Imágenes ---------- */
+.prose img {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  background: var(--color-secondary-deep);
+  box-shadow: var(--shadow-md);
+}
+
+/* Las imágenes pueden "salir" del ancho de lectura en pantallas grandes */
+.prose p:has(> img) {
+  margin-top: 2em;
+}
+
+/* Pie de foto: *texto en cursiva* justo debajo de la imagen */
+.prose p > img + em,
+.prose p > img + br + em {
+  display: block;
+  margin-top: 0.85em;
+  font-size: var(--fs-sm);
+  font-style: normal;
+  color: var(--text-on-light-muted);
+}
+
+/* ---------- Tablas ---------- */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-sm);
+  display: block;
+  overflow-x: auto;
+}
+
+.prose th,
+.prose td {
+  padding: 0.75em 1em;
+  border-bottom: 1px solid var(--border-on-light);
+  text-align: left;
+}
+
+.prose th {
+  font-weight: var(--fw-semibold);
+}
+
+/* ---------- Comparación lado a lado ---------- */
+.prose .cs-compare {
+  display: grid;
+  gap: var(--space-4);
+  margin-top: 1.5em;
+}
+
+.prose .cs-compare > p {
+  margin: 0;
+}
+
+/* ---------- Rejilla de tarjetas ---------- */
+.prose .cs-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.prose .cs-grid > p {
+  margin: 0;
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-secondary-deep);
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+}
+
+.prose .cs-grid > p > strong:first-child {
+  display: block;
+  margin-bottom: 0.35em;
+  font-family: var(--font-display);
+  font-size: var(--fs-base);
+}
+
+@media (min-width: 768px) {
+  .prose .cs-compare {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .prose .cs-grid {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}

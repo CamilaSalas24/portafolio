@@ -1,0 +1,48 @@
+---
+import ArrowLeft from '@lucide/astro/icons/arrow-left';
+import MainLayout from '@/layouts/MainLayout.astro';
+import { withBase } from '@/utils/url';
+---
+
+<MainLayout title="Página no encontrada" noindex>
+  <section class="section notfound">
+    <div class="container">
+      <p class="eyebrow">Error 404</p>
+      <h1 class="notfound-title">Esta página no existe</h1>
+      <p class="lead">Es posible que el enlace haya cambiado. Puedes volver al inicio o explorar los casos de estudio.</p>
+      <div class="notfound-actions">
+        <a class="btn btn--primary" href={withBase('/')}><ArrowLeft aria-hidden="true" /> Volver al inicio</a>
+        <a class="btn btn--ghost" href={withBase('/proyectos/')}>Casos de estudio</a>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .notfound {
+    min-height: 60vh;
+    display: grid;
+    align-items: center;
+  }
+
+  .notfound-title {
+    margin-top: var(--space-4);
+    font-size: var(--fs-3xl);
+    line-height: var(--lh-tight);
+  }
+
+  .notfound .lead {
+    margin-top: var(--space-4);
+  }
+
+  .notfound-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+  }
+
+  .notfound-actions .btn:hover :global(svg) {
+    transform: translateX(-3px);
+  }
+</style>

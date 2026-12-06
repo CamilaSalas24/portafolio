@@ -1,0 +1,124 @@
+/* ==========================================================================
+   Design tokens — Camila Riascos · Portafolio UX/UI
+   Regla cromática 60 · 30 · 10
+     60 % → --color-primary   (#1C1C1C) fondos, navegación, estructura
+     30 % → --color-secondary (#EDE6D8) tarjetas, superficies, descanso visual
+     10 % → --color-accent    (#B58A45) CTA, enlaces, indicadores, detalles
+   Las variantes (tints / shades / alfas) derivan SIEMPRE de estos tres colores.
+   ========================================================================== */
+
+:root {
+  /* ---------- Paleta oficial ---------- */
+  --color-primary: #1c1c1c;
+  --color-secondary: #ede6d8;
+  --color-accent: #b58a45;
+
+  /* ---------- Variantes derivadas (misma familia cromática) ---------- */
+  --color-primary-raised: #242424;          /* superficies elevadas sobre el fondo oscuro */
+  --color-primary-soft: #2e2e2e;            /* bordes y divisores en oscuro */
+  --color-secondary-deep: #e2d8c5;          /* superficies hundidas sobre beige */
+  --color-accent-strong: #c79a52;           /* hover del acento sobre oscuro */
+  --color-accent-ink: #7a5826;              /* acento como TEXTO sobre beige (contraste AA 5.2:1) */
+  --color-accent-soft: rgb(181 138 69 / 0.16);
+
+  /* ---------- Roles semánticos ---------- */
+  --bg-page: var(--color-primary);
+  --bg-surface: var(--color-secondary);
+  --bg-raised: var(--color-primary-raised);
+
+  --text-on-dark: var(--color-secondary);
+  --text-on-dark-muted: rgb(237 230 216 / 0.72);
+  --text-on-light: var(--color-primary);
+  --text-on-light-muted: rgb(28 28 28 / 0.72);
+
+  --border-on-dark: rgb(237 230 216 / 0.12);
+  --border-on-light: rgb(28 28 28 / 0.12);
+
+  /* ---------- Tipografía ---------- */
+  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Escala fluida (≈ Major Third), de 320 px a 1440 px */
+  --fs-xs: 0.75rem;                                         /* 12 */
+  --fs-sm: 0.875rem;                                        /* 14 */
+  --fs-base: 1rem;                                          /* 16 */
+  --fs-md: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);      /* 17 → 19 */
+  --fs-lg: clamp(1.25rem, 1.15rem + 0.45vw, 1.5rem);        /* 20 → 24 */
+  --fs-xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);             /* 24 → 32 */
+  --fs-2xl: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);       /* 30 → 44 */
+  --fs-3xl: clamp(2.25rem, 1.6rem + 2.9vw, 4rem);           /* 36 → 64 */
+
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-tight: 1.08;
+  --lh-snug: 1.25;
+  --lh-normal: 1.6;
+
+  --tracking-tight: -0.025em;
+  --tracking-eyebrow: 0.18em;
+
+  /* ---------- Espaciado (base 4 px) ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  --section-y: clamp(4rem, 3rem + 5vw, 7.5rem);
+  --gutter: clamp(1.25rem, 0.75rem + 2.5vw, 3rem);
+
+  /* ---------- Anchos máximos ---------- */
+  --container-max: 1200px;
+  --container-wide: 1320px;
+  --content-max: 72ch;
+  --prose-max: 68ch;
+
+  /* ---------- Radios ---------- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+  --radius-pill: 999px;
+
+  /* ---------- Sombras ---------- */
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.18);
+  --shadow-md: 0 10px 30px -12px rgb(0 0 0 / 0.45);
+  --shadow-lg: 0 30px 60px -24px rgb(0 0 0 / 0.6);
+  --shadow-accent: 0 12px 28px -12px rgb(181 138 69 / 0.55);
+
+  /* ---------- Movimiento ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-slow: 700ms;
+
+  /* ---------- Estados de interacción ---------- */
+  --focus-ring: 0 0 0 3px var(--color-primary), 0 0 0 5px var(--color-accent);
+  --focus-ring-light: 0 0 0 3px var(--color-secondary), 0 0 0 5px var(--color-accent-ink);
+  --hover-lift: translateY(-4px);
+  --press-scale: scale(0.98);
+
+  /* ---------- Capas ---------- */
+  --z-header: 50;
+  --z-menu: 60;
+
+  --header-h: 76px;
+}
+
+/* ---------- Breakpoints (referencia; CSS no admite variables en @media) ----------
+   Mobile first:
+     base      ≥ 320 px   móvil
+     --bp-md   ≥ 768 px   tablet
+     --bp-lg   ≥ 1024 px  escritorio
+     --bp-xl   ≥ 1440 px  pantallas grandes
+   ------------------------------------------------------------------------------ */

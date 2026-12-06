@@ -1,0 +1,45 @@
+---
+/**
+ * Iconos de marca (Lucide no incluye logotipos de terceros).
+ * Trazos simplificados, heredan `currentColor`.
+ */
+import Mail from '@lucide/astro/icons/mail';
+
+interface Props {
+  name: 'linkedin' | 'behance' | 'github' | 'email' | 'figma';
+  size?: number;
+  class?: string;
+}
+
+const { name, size = 20, class: className } = Astro.props;
+---
+
+{name === 'email' && <Mail size={size} class={className} aria-hidden="true" />}
+{
+  name === 'linkedin' && (
+    <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4v11H3v-11Zm6.5 0h3.83v1.5h.05c.53-1 1.84-2.06 3.79-2.06 4.05 0 4.8 2.66 4.8 6.13v5.43h-4v-4.82c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.9h-4v-11Z" />
+    </svg>
+  )
+}
+{
+  name === 'github' && (
+    <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02A9.56 9.56 0 0 1 12 6.84c.85 0 1.7.11 2.5.34 1.9-1.3 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" />
+    </svg>
+  )
+}
+{
+  name === 'behance' && (
+    <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M8.2 11.4c.9-.43 1.36-1.1 1.36-2.04C9.56 7.5 8.2 6.6 6.4 6.6H1.5v10.8h5.04c1.89 0 3.66-.9 3.66-3.02 0-1.3-.62-2.27-1.99-2.98ZM3.8 8.43h2.15c.82 0 1.57.23 1.57 1.18 0 .88-.58 1.23-1.39 1.23H3.8V8.43Zm2.45 7.12H3.8v-2.97h2.5c1 0 1.64.42 1.64 1.48 0 1.05-.76 1.49-1.69 1.49ZM15.07 5.6h4.6v1.12h-4.6V5.6ZM22.5 13.6c0-2.3-1.35-4.23-3.8-4.23-2.37 0-3.99 1.78-3.99 4.13 0 2.43 1.53 4.1 3.99 4.1 1.86 0 3.07-.84 3.65-2.62h-1.89c-.2.66-1.05 1.01-1.7 1.01-1.26 0-1.92-.74-1.92-1.99h5.63c.02-.13.03-.27.03-.4Zm-5.66-.86c.07-1.02.75-1.66 1.78-1.66 1.07 0 1.6.63 1.7 1.66h-3.48Z" />
+    </svg>
+  )
+}
+{
+  name === 'figma' && (
+    <svg class={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <path d="M8.5 2h3.5v6.5H8.5a3.25 3.25 0 0 1 0-6.5ZM12 2h3.5a3.25 3.25 0 0 1 0 6.5H12V2ZM8.5 8.5H12V15H8.5a3.25 3.25 0 0 1 0-6.5ZM8.5 15H12v3.25A3.25 3.25 0 1 1 8.5 15ZM15.5 8.5a3.25 3.25 0 1 1 0 6.5 3.25 3.25 0 0 1 0-6.5Z" />
+    </svg>
+  )
+}
