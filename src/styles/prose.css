@@ -184,6 +184,31 @@
   margin: 0;
 }
 
+/* ---------- Espacio reservado para un recurso visual pendiente ----------
+   <div class="cs-placeholder" role="img" aria-label="…">[IMAGEN: …]</div>
+   Funciona solo o dentro de .cs-compare. Reemplázalo por la imagen definitiva. */
+.prose .cs-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  margin-top: 2em;
+  padding: var(--space-6);
+  border: 1.5px dashed var(--color-accent-ink);
+  border-radius: var(--radius-lg);
+  background: var(--color-secondary-deep);
+  color: var(--color-accent-ink);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  text-align: center;
+}
+
+.prose .cs-compare > .cs-placeholder {
+  margin-top: 0;
+  aspect-ratio: 4 / 3;
+}
+
 /* ---------- Rejilla de tarjetas ---------- */
 .prose .cs-grid {
   display: grid;
