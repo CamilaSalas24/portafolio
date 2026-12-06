@@ -1,8 +1,13 @@
 # Portafolio UX/UI · Camila Riascos
 
-Sitio estático construido con **Astro + TypeScript**, preparado para publicarse en **GitHub Pages** mediante **GitHub Actions**.
+Sitio estático construido con **Astro + TypeScript** y publicado en **GitHub Pages** mediante **GitHub Actions**.
 
-> Etapa actual: portada completa, navegación, plantilla reutilizable de casos de estudio y **dos proyectos demostrativos** (marcados como «Demostración»). Sustitúyelos por casos reales siguiendo la guía de abajo.
+| | |
+| --- | --- |
+| Sitio publicado | <https://camilasalas24.github.io/portafolio/> |
+| Repositorio | <https://github.com/CamilaSalas24/portafolio> (público, rama `main`) |
+
+> Etapa actual: portada completa (con versión móvil según la referencia de diseño), navegación, plantilla reutilizable de casos de estudio y **dos proyectos demostrativos** (marcados como «Demostración»). Sustitúyelos por casos reales siguiendo la guía de abajo.
 
 ---
 
@@ -19,7 +24,7 @@ Sitio estático construido con **Astro + TypeScript**, preparado para publicarse
 | `@astrojs/sitemap` | `sitemap-index.xml` automático |
 | GitHub Actions + GitHub Pages | Construcción y publicación automática |
 
-JavaScript en el navegador: solo ~2 KB (menú móvil, sección activa del menú y animaciones de aparición). No se usa React, Vue, backend ni base de datos.
+JavaScript en el navegador: solo unos pocos KB (menú móvil, sección activa del menú, animaciones de aparición y puntos del carrusel de proyectos en móvil). No se usa React, Vue, backend ni base de datos.
 
 ## 2. Estructura del proyecto
 
@@ -27,15 +32,20 @@ JavaScript en el navegador: solo ~2 KB (menú móvil, sección activa del menú 
 .github/workflows/deploy.yml   Publicación automática en GitHub Pages
 docs/plantilla-caso-de-estudio.md   Plantilla para nuevos proyectos
 public/                        Archivos servidos tal cual (favicon, og-image.png)
-scripts/                       Generador de favicon PNG e imagen para redes
+scripts/
+  generate-icons.mjs           Generador de favicon PNG e imagen para redes
+  remove-avatar-bg.cjs         Quita el fondo claro del avatar del Hero
 src/
-  assets/images/               Imágenes optimizadas por Astro (foto «Sobre mí»)
+  assets/images/               Imágenes optimizadas por Astro
+    hero-avatar.webp           Avatar original (con fondo)
+    hero-avatar-cutout.webp    Avatar sin fondo que usa el Hero
+    about-placeholder.svg      Foto provisional de «Sobre mí»
   components/
     Header.astro  Hero.astro  Specialties.astro  FeaturedProjects.astro
     ProjectCard.astro  DesignApproach.astro  DesignProcess.astro
     About.astro  Contact.astro  Footer.astro
     case-study/                ExternalLinks, TableOfContents, ProjectPager
-    illustrations/HeroAvatar.astro   Avatar provisional (SVG)
+    illustrations/HeroAvatar.astro   Avatar SVG provisional anterior (ya no se usa; se puede borrar)
     ui/BrandIcon.astro         Logos de LinkedIn, Behance, GitHub, Figma
   content/projects/            ← Casos de estudio (.md) y sus imágenes
   content.config.ts            Esquema (campos) de los proyectos
@@ -87,47 +97,22 @@ El resultado queda en `dist/`.
 
 ## 4. Publicar en GitHub Pages
 
-### Valores que debes definir
+### Configuración actual
 
-| Valor | Dónde | Ejemplo |
-| --- | --- | --- |
-| Usuario de GitHub | Al crear el repositorio | `tu-usuario` |
-| Nombre del repositorio | Al crear el repositorio | `portafolio` → `https://tu-usuario.github.io/portafolio/` |
-| Dominio propio (opcional) | Variable `CUSTOM_DOMAIN` del repositorio + archivo `public/CNAME` | `tudominio.com` |
+| Valor | Configuración |
+| --- | --- |
+| Repositorio | `CamilaSalas24/portafolio` (público; GitHub Pages gratis requiere repositorio público) |
+| Rama publicada | `main` |
+| Origen de Pages | **GitHub Actions** (workflow `.github/workflows/deploy.yml`, «Publicar en GitHub Pages») |
+| URL | `https://camilasalas24.github.io/portafolio/` |
 
-No hay que editar `astro.config.mjs`: el workflow calcula `SITE_URL` y `BASE_PATH` automáticamente a partir del usuario y del repositorio. Si el repositorio se llama `tu-usuario.github.io`, el sitio se publica en la raíz.
+No hay que editar `astro.config.mjs`: el workflow calcula `SITE_URL` y `BASE_PATH` (`/portafolio`) automáticamente a partir del usuario y del repositorio. Si algún día renombras el repositorio a `camilasalas24.github.io`, el sitio pasará a publicarse en la raíz sin cambiar nada más.
 
-### Primera publicación
+El progreso de cada publicación se ve en la pestaña **Actions** del repositorio. Con [GitHub CLI](https://cli.github.com) instalado también puedes seguirlo desde la terminal:
 
-1. Crea un repositorio vacío en GitHub (sin README).
-2. En la carpeta del proyecto:
-
-   ```powershell
-   git init
-   ```
-
-   ```powershell
-   git add .
-   ```
-
-   ```powershell
-   git commit -m "Primera versión del portafolio"
-   ```
-
-   ```powershell
-   git branch -M main
-   ```
-
-   ```powershell
-   git remote add origin https://github.com/TU-USUARIO/TU-REPOSITORIO.git
-   ```
-
-   ```powershell
-   git push -u origin main
-   ```
-
-3. En GitHub: **Settings → Pages → Build and deployment → Source: «GitHub Actions»**.
-4. Ve a la pestaña **Actions**: el workflow «Publicar en GitHub Pages» se ejecuta solo. Al terminar, la URL aparece en el resumen del job `deploy`.
+```powershell
+gh run watch
+```
 
 ### Publicar cambios
 
@@ -206,11 +191,26 @@ Borra `src/content/projects/wallet-digital.md`, `src/content/projects/gestion-so
 
 | Imagen | Archivo | Cómo reemplazarla |
 | --- | --- | --- |
-| Avatar del Hero | `src/assets/images/hero-avatar-cutout.webp` (recorte sin fondo de `hero-avatar.webp`) | Usa una imagen con fondo transparente (PNG o WebP, ≈1200 px) y cambia el `import avatar from …` en `src/components/Hero.astro`. Actualiza también el texto `alt`. |
+| Avatar del Hero | `src/assets/images/hero-avatar-cutout.webp` (recorte sin fondo de `hero-avatar.webp`) | Ver «Cambiar el avatar del Hero» más abajo. |
 | Foto «Sobre mí» | `src/assets/images/about-placeholder.svg` | Copia tu foto en `src/assets/images/` y cambia la línea `import aboutPhoto from …` de `src/components/About.astro`. Actualiza también el texto `alt`. |
 | Portadas de proyectos | `src/content/projects/images/<slug>/` | Cambia el campo `cover` del `.md`. Recomendado: 1600×1100 px o más. |
 | Favicon | `public/favicon.svg` | Edítalo y ejecuta `node scripts/generate-icons.mjs` para regenerar los PNG. |
 | Imagen para redes (Open Graph) | `scripts/og-image.svg` → `public/og-image.png` | Edita el SVG y ejecuta `node scripts/generate-icons.mjs`. Cada caso de estudio usa su portada (si es JPG/PNG/WebP). |
+
+### Cambiar el avatar del Hero
+
+El Hero muestra el avatar **sin fondo**, para que se integre con el fondo oscuro y las formas doradas.
+
+- **Si tu nueva imagen ya tiene fondo transparente** (PNG o WebP, ≈1200 px de ancho): guárdala como `src/assets/images/hero-avatar-cutout.webp` (o cambia el `import avatar from …` en `src/components/Hero.astro`).
+- **Si tiene un fondo liso claro**, como la ilustración actual: guárdala como `src/assets/images/hero-avatar.webp` y genera el recorte con:
+
+  ```powershell
+  node scripts/remove-avatar-bg.cjs src/assets/images/hero-avatar.webp src/assets/images/hero-avatar-cutout.webp
+  ```
+
+  El script quita solo el fondo conectado a los bordes y suaviza el contorno; las formas que estén detrás de la figura (como los arcos negro y dorado) se conservan. Si el fondo no es crema, ajusta `ref` (color del fondo) y `T` (tolerancia) al inicio del script.
+
+Actualiza también el texto `alt` de la imagen en `Hero.astro`.
 
 ## 8. Sistema visual
 
@@ -226,9 +226,22 @@ Las variantes (`--color-accent-ink`, `--color-primary-raised`…) son tonos de l
 
 Tokens incluidos: tipografía (escala fluida), espaciado, radios, sombras, anchos máximos, breakpoints de referencia (768 / 1024 / 1440), duraciones y estados de foco/hover.
 
+### Diseño responsive de la portada
+
+| Bloque | Móvil (< 768 px) | Tableta (768–1023 px) | Escritorio (≥ 1024 px) |
+| --- | --- | --- | --- |
+| Hero (`Hero.astro`) | Título a todo el ancho; debajo, descripción y botones a la izquierda y el avatar **al lado**, a la derecha, saliendo un poco por el borde | Igual que en móvil, con botones en fila | Dos columnas: texto a la izquierda, avatar a la derecha |
+| Especialidades (`Specialties.astro`) | Tarjeta beige de 3 columnas (icono arriba, texto debajo) superpuesta a la base del Hero | Igual, más amplia | Icono y texto en fila dentro de cada columna |
+| Proyectos destacados (`FeaturedProjects.astro`) | Carrusel horizontal con tarjeta compacta (imagen a la izquierda, texto a la derecha, botón circular) y puntos de navegación | Cuadrícula de 2 columnas | Cuadrícula de 2 columnas |
+
+- La superposición de la tarjeta de especialidades sobre el Hero se controla con `--hero-overlap` en `Hero.astro` y el `margin-top` negativo de `Specialties.astro`: si cambias uno, cambia el otro.
+- La tarjeta compacta es la variante `variant="compact"` de `ProjectCard.astro`; la página `/proyectos/` usa la tarjeta normal.
+- Hay un punto del carrusel por cada proyecto destacado (`featured: true`).
+
 ## 9. Accesibilidad, rendimiento y SEO
 
 - HTML semántico, un único `h1` por página, «Saltar al contenido», foco visible, menú móvil con `aria-expanded`, cierre con Escape y foco atrapado.
+- Puntos del carrusel como botones con `aria-label` y `aria-current`, área táctil de 24 px; el carrusel también se recorre deslizando.
 - Respeta `prefers-reduced-motion` (sin animaciones) y funciona sin JavaScript (el contenido nunca queda oculto).
 - Imágenes con `alt`, tamaños responsive, `width/height` (sin saltos de diseño) y *lazy loading*.
 - Metadatos por página, Open Graph/Twitter, URL canónica, `sitemap-index.xml`, `robots.txt`, favicon y página 404.
