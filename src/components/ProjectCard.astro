@@ -10,14 +10,16 @@ interface Props {
   headingLevel?: 'h2' | 'h3';
   /** 'eager' solo para tarjetas visibles al cargar. */
   loading?: 'lazy' | 'eager';
+  /** 'compact': en móvil (< 768 px) la tarjeta se vuelve horizontal, para el carrusel de la portada. */
+  variant?: 'default' | 'compact';
 }
 
-const { project, headingLevel: Heading = 'h3', loading = 'lazy' } = Astro.props;
+const { project, headingLevel: Heading = 'h3', loading = 'lazy', variant = 'default' } = Astro.props;
 const { title, category, description, cover, coverAlt, year, demo, status } = project.data;
 const href = withBase(projectHref(project));
 ---
 
-<article class="card surface">
+<article class:list={['card surface', { 'card--compact': variant === 'compact' }]}>
   <div class="card-media">
     <Image
       src={cover}
@@ -177,6 +179,59 @@ const href = withBase(projectHref(project));
   @media (min-width: 768px) {
     .card-body {
       padding: var(--space-8);
+    }
+  }
+
+  /* --- Variante compacta (carrusel móvil) -------------------------------- */
+  @media (max-width: 767px) {
+    .card--compact {
+      flex-direction: row;
+      min-height: 210px;
+    }
+
+    .card--compact .card-media {
+      flex: 0 0 44%;
+      aspect-ratio: auto;
+    }
+
+    .card--compact .card-body {
+      gap: var(--space-2);
+      padding: var(--space-5) var(--space-4);
+    }
+
+    .card--compact .card-title {
+      font-size: 1.125rem;
+    }
+
+    .card--compact .card-desc {
+      font-size: 0.8125rem;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card--compact .card-footer {
+      justify-content: flex-end;
+      padding-top: var(--space-2);
+      border-top: 0;
+    }
+
+    .card--compact .card-year {
+      display: none;
+    }
+
+    /* Solo el botón circular, como en la referencia */
+    .card--compact .card-cta {
+      font-size: 0;
+      gap: 0;
+    }
+
+    .card--compact .card-arrow {
+      width: 44px;
+      height: 44px;
+      background: var(--color-accent);
+      color: var(--color-secondary);
     }
   }
 </style>

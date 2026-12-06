@@ -28,19 +28,73 @@ const total = (await getProjects()).length;
 
     {
       projects.length > 0 ? (
-        <ul class="featured-grid" role="list">
-          {projects.map((project, i) => (
-            <li data-reveal style={`--reveal-delay:${i * 120}ms`}>
-              <ProjectCard project={project} />
-            </li>
-          ))}
-        </ul>
+        <div class="featured-carousel" data-carousel>
+          {/* En móvil es un carrusel con desplazamiento horizontal; en tableta y escritorio, una cuadrícula. */}
+          <ul class="featured-grid" role="list" data-carousel-track>
+            {projects.map((project, i) => (
+              <li data-reveal style={`--reveal-delay:${i * 120}ms`}>
+                <ProjectCard project={project} variant="compact" />
+              </li>
+            ))}
+          </ul>
+          {projects.length > 1 && (
+            <div class="featured-dots" aria-label="Elegir proyecto">
+              {projects.map((project, i) => (
+                <button
+                  type="button"
+                  class="featured-dot"
+                  data-carousel-dot={i}
+                  aria-label={`Ver proyecto ${i + 1} de ${projects.length}: ${project.data.title}`}
+                  aria-current={i === 0 ? 'true' : undefined}
+                />
+              ))}
+            </div>
+          )}
+        </div>
       ) : (
         <p class="lead">Muy pronto compartiré aquí mis casos de estudio.</p>
       )
     }
   </div>
 </section>
+
+<script>
+  // Puntos del carrusel móvil: marcan la tarjeta visible y permiten saltar a otra.
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((carousel) => {
+    const track = carousel.querySelector<HTMLElement>('[data-carousel-track]');
+    const dots = [...carousel.querySelectorAll<HTMLButtonElement>('[data-carousel-dot]')];
+    if (!track || dots.length === 0) return;
+    const slides = [...track.children] as HTMLElement[];
+
+    const setActive = (index: number) => {
+      dots.forEach((dot, i) => {
+        if (i === index) dot.setAttribute('aria-current', 'true');
+        else dot.removeAttribute('aria-current');
+      });
+    };
+
+    let frame = 0;
+    track.addEventListener(
+      'scroll',
+      () => {
+        cancelAnimationFrame(frame);
+        frame = requestAnimationFrame(() => {
+          const step = slides[1] ? slides[1].offsetLeft - slides[0].offsetLeft : track.clientWidth;
+          setActive(Math.min(slides.length - 1, Math.round(track.scrollLeft / step)));
+        });
+      },
+      { passive: true },
+    );
+
+    dots.forEach((dot, i) => {
+      dot.addEventListener('click', () => {
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        track.scrollTo({ left: slides[i].offsetLeft - slides[0].offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+        setActive(i);
+      });
+    });
+  });
+</script>
 
 <style>
   .featured-head {
@@ -65,10 +119,81 @@ const total = (await getProjects()).length;
     gap: var(--space-6);
   }
 
+  /* --- Carrusel móvil ---------------------------------------------------- */
+  @media (max-width: 767px) {
+    .featured-head {
+      margin-bottom: var(--space-8);
+    }
+
+    .featured-grid {
+      display: flex;
+      gap: var(--space-4);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+      scrollbar-width: none;
+      /* deja ver la sombra de la tarjeta */
+      padding-bottom: var(--space-4);
+    }
+
+    .featured-grid::-webkit-scrollbar {
+      display: none;
+    }
+
+    .featured-grid > li {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+    }
+
+    .featured-dots {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+    }
+
+    /* Área táctil de 24 px con un punto visible de 10 px */
+    .featured-dot {
+      display: grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .featured-dot::before {
+      content: '';
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--color-primary-soft);
+      box-shadow: inset 0 0 0 1px rgb(237 230 216 / 0.25);
+      transition: background-color var(--duration-base) var(--ease-out), transform var(--duration-base) var(--ease-out);
+    }
+
+    .featured-dot[aria-current='true']::before {
+      background: var(--color-accent);
+      box-shadow: none;
+      transform: scale(1.15);
+    }
+
+    .featured-dot:focus-visible {
+      box-shadow: var(--focus-ring);
+    }
+  }
+
   @media (min-width: 768px) {
     .featured-grid {
       grid-template-columns: repeat(2, 1fr);
       gap: var(--space-8);
+    }
+
+    .featured-dots {
+      display: none;
     }
   }
 </style>

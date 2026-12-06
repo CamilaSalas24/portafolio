@@ -206,7 +206,7 @@ Borra `src/content/projects/wallet-digital.md`, `src/content/projects/gestion-so
 
 | Imagen | Archivo | Cómo reemplazarla |
 | --- | --- | --- |
-| Avatar del Hero | `src/assets/images/hero-avatar.webp` | Sustituye el archivo por tu nueva imagen con el mismo nombre (o cambia el `import avatar from …` en `src/components/Hero.astro`). Si cambia la proporción, ajusta `aspect-ratio` en `.hero-avatar`. Actualiza también el texto `alt`. |
+| Avatar del Hero | `src/assets/images/hero-avatar-cutout.webp` (recorte sin fondo de `hero-avatar.webp`) | Usa una imagen con fondo transparente (PNG o WebP, ≈1200 px) y cambia el `import avatar from …` en `src/components/Hero.astro`. Actualiza también el texto `alt`. |
 | Foto «Sobre mí» | `src/assets/images/about-placeholder.svg` | Copia tu foto en `src/assets/images/` y cambia la línea `import aboutPhoto from …` de `src/components/About.astro`. Actualiza también el texto `alt`. |
 | Portadas de proyectos | `src/content/projects/images/<slug>/` | Cambia el campo `cover` del `.md`. Recomendado: 1600×1100 px o más. |
 | Favicon | `public/favicon.svg` | Edítalo y ejecuta `node scripts/generate-icons.mjs` para regenerar los PNG. |
