@@ -179,28 +179,217 @@ El objetivo fue hacer que las funcionalidades fueran más fáciles de comprender
 
 El envío de dinero contempla cinco modalidades, cada una con sus propios pasos y pantallas:
 
-1. Envío a cuenta bancaria.
-2. Envío entre usuarios de la billetera.
-3. Envío mediante llaves.
-4. Envío de criptomonedas.
-5. Transferencias entre wallets propias.
+1. Enviar a una cuenta bancaria.
+2. Enviar a otro usuario de la wallet.
+3. Enviar mediante llaves (Bre-B).
+4. Enviar criptomonedas.
+5. Enviar entre mis wallets.
 
 <div class="cs-placeholder" role="img" aria-label="Espacio reservado para una vista general de las cinco modalidades de envío de dinero">[DIAGRAMA: Vista general de las cinco modalidades de envío]</div>
 
 ### Recorridos por modalidad
 
-Cada modalidad tiene su propio recorrido. Por ejemplo, el envío a cuenta bancaria contempla los datos del destinatario, la verificación mediante SMS y la confirmación de la operación, incluyendo los detalles y el desglose de costos.
+Cada modalidad tiene su propio recorrido, organizado en tres etapas: datos, verificación y confirmación. Los mapas de proceso resumen las acciones de cada etapa a partir de los flujos originales de Figma; se omiten los datos personales y los valores reales.
 
-<div class="cs-placeholder" role="img" aria-label="Espacio reservado para el recorrido de envío a cuenta bancaria">[FLUJO 1/5: Envío a cuenta bancaria — datos del destinatario, verificación mediante SMS y confirmación con detalles y desglose de costos]</div>
+#### Modalidad 1 · Enviar a una cuenta bancaria
 
-<div class="cs-placeholder" role="img" aria-label="Espacio reservado para el recorrido de envío entre usuarios de la billetera">[FLUJO 2/5: Envío entre usuarios de la billetera]</div>
+<ol class="cs-steps" aria-label="Mapa de proceso: Enviar a una cuenta bancaria">
+<li class="cs-steps__stage">
+<p class="cs-steps__head"><span class="cs-steps__num" aria-hidden="true">01</span> Datos del destinatario</p>
+<ol class="cs-steps__list">
+<li>Seleccionar una cuenta guardada</li>
+<li>O agregar una nueva cuenta bancaria</li>
+<li>Seleccionar la fuente de fondos</li>
+<li>Elegir moneda e ingresar el monto</li>
+<li>Consultar balance disponible y total a descontar</li>
+<li>Ingresar concepto (campo requerido en esta versión)</li>
+</ol>
+<p class="cs-steps__note"><span>En la interfaz</span> Formulario de envío</p>
+</li>
+<li class="cs-steps__stage">
+<p class="cs-steps__head"><span class="cs-steps__num" aria-hidden="true">02</span> Verificación</p>
+<ol class="cs-steps__list">
+<li>Verifica tu identidad</li>
+<li>Código de verificación de 5 dígitos</li>
+<li>Reenviar código</li>
+<li>Alternativa: enviar por SMS</li>
+</ol>
+<p class="cs-steps__note"><span>En la interfaz</span> Código enviado al correo registrado; opción alternativa por SMS</p>
+</li>
+<li class="cs-steps__stage">
+<p class="cs-steps__head"><span class="cs-steps__num" aria-hidden="true">03</span> Confirmación</p>
+<ol class="cs-steps__list">
+<li>Revisar destinatario y datos de la transferencia</li>
+<li>Revisar monto a enviar</li>
+<li>Consultar comisión de transferencia</li>
+<li>Consultar TRM y total a debitar</li>
+<li>Modificar datos o confirmar transferencia</li>
+</ol>
+<p class="cs-steps__note"><span>En la interfaz</span> Detalle de transferencia + desglose de costos</p>
+</li>
+</ol>
 
-<div class="cs-placeholder" role="img" aria-label="Espacio reservado para el recorrido de envío mediante llaves">[FLUJO 3/5: Envío mediante llaves]</div>
+<div class="cs-placeholder" role="img" aria-label="Espacio reservado para la reconstrucción de la interfaz: Enviar a una cuenta bancaria">[INTERFAZ 1/5: Reconstrucción de la interfaz — Enviar a una cuenta bancaria]</div>
 
-<div class="cs-placeholder" role="img" aria-label="Espacio reservado para el recorrido de envío de criptomonedas">[FLUJO 4/5: Envío de criptomonedas]</div>
+#### Modalidad 2 · Enviar a otro usuario de la wallet
 
-<div class="cs-placeholder" role="img" aria-label="Espacio reservado para el recorrido de transferencias entre wallets propias">[FLUJO 5/5: Transferencias entre wallets propias]</div>
+<ol class="cs-steps" aria-label="Mapa de proceso: Enviar a otro usuario de la wallet">
+<li class="cs-steps__stage">
+<p class="cs-steps__head"><span class="cs-steps__num" aria-hidden="true">01</span> Datos del destinatario</p>
+<ol class="cs-steps__list">
+<li>Ingresar el email del destinatario</li>
+<li>Ingresar el nombre del destinatario</li>
+<li>Seleccionar la moneda</li>
+<li>Ingresar el monto</li>
+<li>Consultar balance disponible</li>
+<li>Agregar concepto (opcional)</li>
+</ol>
+<p class="cs-steps__note"><span>En la interfaz</span> Formulario: email + nombre + monto</p>
+</li>
+<li class="cs-steps__stage">
+<p class="cs-steps__head"><span class="cs-steps__num" aria-hidden="true">02</span> Verificación</p>
+<ol class="cs-steps__list">
+<li>Verifica tu identidad</li>
+<li>Código de verificación de 5 dígitos</li>
+<li>Reenviar código</li>
+<li>Alternativa: enviar por SMS</li>
+</ol>
+<p class="cs-steps__note"><span>En la interfaz</span> Pantalla de verificación compartida en el flujo</p>
+</li>
+<li class="cs-steps__stage">
+<p class="cs-steps__head"><span class="cs-steps__num" aria-hidden="true">03</span> Confirmación</p>
+<ol class="cs-steps__list">
+<li>Revisar destinatario y email</li>
+<li>Revisar tipo de transferencia a contacto</li>
+<li>Revisar concepto y fecha</li>
+<li>Consultar comisión y TRM</li>
+<li>Modificar datos o confirmar transferencia</li>
+</ol>
+<p class="cs-steps__note"><span>En la interfaz</span> Detalle de transferencia + desglose de costos</p>
+</li>
+</ol>
 
+<div class="cs-placeholder" role="img" aria-label="Espacio reservado para la reconstrucción de la interfaz: Enviar a otro usuario de la wallet">[INTERFAZ 2/5: Reconstrucción de la interfaz — Enviar a otro usuario de la wallet]</div>
+
+#### Modalidad 3 · Enviar mediante llaves (Bre-B)
+
+<ol class="cs-steps" aria-label="Mapa de proceso: Enviar mediante llaves (Bre-B)">
+<li class="cs-steps__stage">
+<p class="cs-steps__head"><span class="cs-steps__num" aria-hidden="true">01</span> Datos del destinatario</p>
+<ol class="cs-steps__list">
+<li>Ingresar monto en USD</li>
+<li>Consultar conversión a COP</li>
+<li>Ingresar alias o llave</li>
+<li>Asignar un nombre a la llave</li>
+<li>Ingresar concepto</li>
+<li>Consultar llaves guardadas; editar o eliminar</li>
+</ol>
+<p class="cs-steps__note"><span>En la interfaz</span> Resumen: destinatario, llave/alias, banco, tipo de cuenta, moneda, tiempo y red Bre-B</p>
+</li>
+<li class="cs-steps__stage">
+<p class="cs-steps__head"><span class="cs-steps__num" aria-hidden="true">02</span> Verificación</p>
+<ol class="cs-steps__list">
+<li>Verifica tu identidad</li>
+<li>Código de verificación de 5 dígitos</li>
+<li>Reenviar código</li>
+<li>Alternativa: enviar por SMS</li>
+</ol>
+<p class="cs-steps__note"><span>En la interfaz</span> Pantalla de verificación del recorrido Bre-B</p>
+</li>
+<li class="cs-steps__stage">
+<p class="cs-steps__head"><span class="cs-steps__num" aria-hidden="true">03</span> Confirmación</p>
+<ol class="cs-steps__list">
+<li>Confirmar envío con llave</li>
+<li>Revisar monto y destinatario</li>
+<li>Revisar llave/alias y banco destino</li>
+<li>Consultar comisión, tiempo y total</li>
+<li>Modificar datos o confirmar transferencia</li>
+</ol>
+<p class="cs-steps__note"><span>En la interfaz</span> Pantalla de confirmación con desglose de costos</p>
+</li>
+</ol>
+
+<div class="cs-placeholder" role="img" aria-label="Espacio reservado para la reconstrucción de la interfaz: Enviar mediante llaves (Bre-B)">[INTERFAZ 3/5: Reconstrucción de la interfaz — Enviar mediante llaves (Bre-B)]</div>
+
+#### Modalidad 4 · Enviar criptomonedas
+
+<ol class="cs-steps" aria-label="Mapa de proceso: Enviar criptomonedas">
+<li class="cs-steps__stage">
+<p class="cs-steps__head"><span class="cs-steps__num" aria-hidden="true">01</span> Datos del envío</p>
+<ol class="cs-steps__list">
+<li>Seleccionar red: Solana o Ethereum</li>
+<li>Seleccionar moneda: USDC o USDT</li>
+<li>Ingresar dirección de destino</li>
+<li>Ingresar monto a enviar</li>
+<li>Agregar concepto (opcional)</li>
+<li>Consultar comisión y tiempo estimado</li>
+</ol>
+<p class="cs-steps__note"><span>En la interfaz</span> Panel lateral con token, red, comisión y tiempo estimado; incluye advertencia de compatibilidad</p>
+</li>
+<li class="cs-steps__stage">
+<p class="cs-steps__head"><span class="cs-steps__num" aria-hidden="true">02</span> Verificación</p>
+<ol class="cs-steps__list">
+<li>Verifica tu identidad</li>
+<li>Código de verificación de 5 dígitos</li>
+<li>Reenviar código</li>
+<li>Alternativa: enviar por SMS</li>
+</ol>
+<p class="cs-steps__note"><span>En la interfaz</span> Pantalla de verificación del recorrido cripto</p>
+</li>
+<li class="cs-steps__stage">
+<p class="cs-steps__head"><span class="cs-steps__num" aria-hidden="true">03</span> Confirmación</p>
+<ol class="cs-steps__list">
+<li>Confirmar envío cripto</li>
+<li>Revisar dirección de destino</li>
+<li>Revisar red y moneda</li>
+<li>Consultar monto, comisión y tiempo estimado</li>
+<li>Modificar datos o confirmar transferencia</li>
+</ol>
+<p class="cs-steps__note"><span>En la interfaz</span> Detalle del envío + desglose de costos</p>
+</li>
+</ol>
+
+<div class="cs-placeholder" role="img" aria-label="Espacio reservado para la reconstrucción de la interfaz: Enviar criptomonedas">[INTERFAZ 4/5: Reconstrucción de la interfaz — Enviar criptomonedas]</div>
+
+#### Modalidad 5 · Enviar entre mis wallets
+
+<ol class="cs-steps" aria-label="Mapa de proceso: Enviar entre mis wallets">
+<li class="cs-steps__stage">
+<p class="cs-steps__head"><span class="cs-steps__num" aria-hidden="true">01</span> Datos del envío</p>
+<ol class="cs-steps__list">
+<li>Seleccionar wallet de origen</li>
+<li>Consultar balance disponible</li>
+<li>Seleccionar wallet de destino</li>
+<li>Elegir moneda e ingresar monto</li>
+<li>Consultar resumen de transferencia</li>
+<li>Revisar tasa de cambio y fee</li>
+</ol>
+<p class="cs-steps__note"><span>En la interfaz</span> Resumen: origen, destino, monto, tasa de cambio, fee y valor a recibir; advierte que la tasa puede variar</p>
+</li>
+<li class="cs-steps__stage">
+<p class="cs-steps__head"><span class="cs-steps__num" aria-hidden="true">02</span> Verificación</p>
+<ol class="cs-steps__list">
+<li>Verifica tu identidad</li>
+<li>Código de verificación de 5 dígitos</li>
+<li>Reenviar código</li>
+<li>Alternativa: enviar por SMS</li>
+</ol>
+<p class="cs-steps__note"><span>En la interfaz</span> Pantalla de verificación del recorrido entre wallets</p>
+</li>
+<li class="cs-steps__stage">
+<p class="cs-steps__head"><span class="cs-steps__num" aria-hidden="true">03</span> Confirmación</p>
+<ol class="cs-steps__list">
+<li>Confirmar transferencia entre wallets</li>
+<li>Revisar wallet de origen y destino</li>
+<li>Revisar monedas y tasa de cambio</li>
+<li>Consultar monto, comisión y total a debitar</li>
+<li>Modificar datos o confirmar transferencia</li>
+</ol>
+<p class="cs-steps__note"><span>En la interfaz</span> Detalle del envío + desglose de costos</p>
+</li>
+</ol>
+
+<div class="cs-placeholder" role="img" aria-label="Espacio reservado para la reconstrucción de la interfaz: Enviar entre mis wallets">[INTERFAZ 5/5: Reconstrucción de la interfaz — Enviar entre mis wallets]</div>
 ### Decisiones de UX en los envíos
 
 <div class="cs-grid">
