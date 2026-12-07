@@ -190,8 +190,11 @@ const meta = [
 
   .case-content {
     min-width: 0;
+    /* Permite que las figuras anchas del contenido (.cs-figure--wide) midan el ancho de la tarjeta */
+    container-type: inline-size;
+    --case-content-pad: clamp(1.5rem, 0.75rem + 4vw, 4.5rem);
     border-radius: var(--radius-xl);
-    padding: clamp(1.5rem, 0.75rem + 4vw, 4.5rem);
+    padding: var(--case-content-pad);
   }
 
   .case-pager {

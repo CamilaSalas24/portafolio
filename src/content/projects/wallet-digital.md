@@ -51,7 +51,14 @@ Figma, Maze y UXCam.
 
 > **Nota de confidencialidad.** Por acuerdos de confidencialidad, el nombre de la empresa y la información real del producto no se muestran. Las interfaces de este caso son recreaciones visuales elaboradas con datos ficticios, no capturas originales.
 
-<div class="cs-placeholder" role="img" aria-label="Espacio reservado para una imagen del dashboard de la billetera">[IMAGEN: Dashboard de billetera]</div>
+<figure class="cs-figure cs-figure--wide">
+<div class="cs-figure__frame">
+
+![Recreación del dashboard principal de la billetera: saldo disponible, accesos para enviar y recibir dinero, cuenta global, crypto activos, rendimiento e historial de transferencias, todo con datos ficticios](./images/wallet-digital/dashboard-recreacion.webp)
+
+</div>
+<figcaption><strong>Recreación visual.</strong> Dashboard principal reconstruido con datos ficticios para proteger la confidencialidad del proyecto; no corresponde a una captura original.</figcaption>
+</figure>
 
 ## Contexto del proyecto
 

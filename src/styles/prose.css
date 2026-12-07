@@ -184,6 +184,81 @@
   margin: 0;
 }
 
+/* ---------- Figura editorial con pie (p. ej. recreaciones de interfaz) ----------
+   <figure class="cs-figure [cs-figure--wide]">
+   <div class="cs-figure__frame">
+
+   ![alt](./images/…)
+
+   </div>
+   <figcaption>…</figcaption>
+   </figure>
+
+   --wide: en desktop ocupa todo el ancho de la tarjeta de contenido (no solo
+   la columna de lectura); en móvil la imagen conserva un ancho mínimo legible
+   y se desplaza horizontalmente dentro del marco. */
+.prose .cs-figure {
+  margin-top: 2.5em;
+}
+
+.prose .cs-figure__frame {
+  padding: clamp(0.5rem, 0.25rem + 1.2vw, 1.25rem);
+  border: 1px solid var(--border-on-light);
+  border-radius: var(--radius-xl);
+  background: var(--color-secondary-deep);
+}
+
+.prose .cs-figure__frame > p {
+  margin: 0;
+}
+
+.prose .cs-figure img {
+  display: block;
+  height: auto;
+  border-radius: var(--radius-md);
+}
+
+.prose .cs-figure figcaption {
+  margin-top: 0.85em;
+  font-size: var(--fs-sm);
+  line-height: 1.6;
+  color: var(--text-on-light-muted);
+}
+
+.prose .cs-figure figcaption strong {
+  color: var(--color-accent-ink);
+}
+
+@media (max-width: 767px) {
+  .prose .cs-figure--wide .cs-figure__frame {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .prose .cs-figure--wide img {
+    width: 640px;
+    max-width: none;
+  }
+
+  .prose .cs-figure--wide figcaption::after {
+    content: 'Desliza horizontalmente para ver la interfaz completa.';
+    display: block;
+    margin-top: 0.35em;
+    font-style: italic;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* .case-content es el contenedor de consulta (container-type: inline-size):
+     la figura ocupa su ancho completo y la mitad de su margen interior. */
+  .prose .cs-figure--wide {
+    --cs-wide: calc(100cqi + var(--case-content-pad, 0px));
+    width: var(--cs-wide);
+    margin-inline: calc((100% - var(--cs-wide)) / 2);
+  }
+}
+
 /* ---------- Espacio reservado para un recurso visual pendiente ----------
    <div class="cs-placeholder" role="img" aria-label="…">[IMAGEN: …]</div>
    Funciona solo o dentro de .cs-compare. Reemplázalo por la imagen definitiva. */
