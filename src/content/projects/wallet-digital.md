@@ -165,8 +165,6 @@ Incorporación de instrucciones y mensajes de ayuda, y mejora de los mensajes de
 
 </div>
 
-<div class="cs-placeholder" role="img" aria-label="Espacio reservado para el flujo de transferencias">[IMAGEN: Flujo de transferencias]</div>
-
 <div class="cs-compare">
 
 <div class="cs-placeholder" role="img" aria-label="Espacio reservado para la visualización de saldos y movimientos">[IMAGEN: Saldos y movimientos]</div>
@@ -176,6 +174,50 @@ Incorporación de instrucciones y mensajes de ayuda, y mejora de los mensajes de
 </div>
 
 El objetivo fue hacer que las funcionalidades fueran más fáciles de comprender y utilizar, acompañando al usuario durante sus operaciones financieras.
+
+### Envío de dinero: cinco modalidades
+
+El envío de dinero contempla cinco modalidades, cada una con sus propios pasos y pantallas:
+
+1. Envío a cuenta bancaria.
+2. Envío entre usuarios de la billetera.
+3. Envío mediante llaves.
+4. Envío de criptomonedas.
+5. Transferencias entre wallets propias.
+
+<div class="cs-placeholder" role="img" aria-label="Espacio reservado para una vista general de las cinco modalidades de envío de dinero">[DIAGRAMA: Vista general de las cinco modalidades de envío]</div>
+
+### Recorridos por modalidad
+
+Cada modalidad tiene su propio recorrido. Por ejemplo, el envío a cuenta bancaria contempla los datos del destinatario, la verificación mediante SMS y la confirmación de la operación, incluyendo los detalles y el desglose de costos.
+
+<div class="cs-placeholder" role="img" aria-label="Espacio reservado para el recorrido de envío a cuenta bancaria">[FLUJO 1/5: Envío a cuenta bancaria — datos del destinatario, verificación mediante SMS y confirmación con detalles y desglose de costos]</div>
+
+<div class="cs-placeholder" role="img" aria-label="Espacio reservado para el recorrido de envío entre usuarios de la billetera">[FLUJO 2/5: Envío entre usuarios de la billetera]</div>
+
+<div class="cs-placeholder" role="img" aria-label="Espacio reservado para el recorrido de envío mediante llaves">[FLUJO 3/5: Envío mediante llaves]</div>
+
+<div class="cs-placeholder" role="img" aria-label="Espacio reservado para el recorrido de envío de criptomonedas">[FLUJO 4/5: Envío de criptomonedas]</div>
+
+<div class="cs-placeholder" role="img" aria-label="Espacio reservado para el recorrido de transferencias entre wallets propias">[FLUJO 5/5: Transferencias entre wallets propias]</div>
+
+### Decisiones de UX en los envíos
+
+<div class="cs-grid">
+
+**Datos del destinatario**
+[TEXTO PENDIENTE: decisión de diseño y su justificación.]
+
+**Verificación**
+[TEXTO PENDIENTE: decisión de diseño y su justificación.]
+
+**Costos**
+[TEXTO PENDIENTE: decisión de diseño y su justificación.]
+
+**Confirmaciones**
+[TEXTO PENDIENTE: decisión de diseño y su justificación.]
+
+</div>
 
 ## Sistema de diseño inicial
 
